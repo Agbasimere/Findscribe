@@ -1,0 +1,57 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Next.js
+.next
+out
+dist
+.turbo
+
+# Env / secrets — never commit real values
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+*.pem
+serviceAccount*.json
+firebase-adminsdk*.json
+google-credentials*.json
+
+# Keep the example only
+!.env.example
+
+# Logs / debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Test / coverage
+coverage
+playwright-report
+test-results
+.vitest
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Vercel
+.vercel
+
+# Local auth user store (Phase 3, AUTH_MODE=local)
+.data
+apps/web/.data
+
