@@ -28,9 +28,11 @@ Phased delivery. Finish and gate each phase before starting the next. Do not ski
 | 12 | Extraction & Export | Done — JSON downloads |
 | 13 | Bulk Channel / Account Workflows | Partial — Transcribe All on search results |
 | 14 | Dashboard, Library & Saved Work | Done |
-| 15 | Billing & Subscription Plans | Not started |
+| 15 | Billing & Subscription Plans | Not started (test packs only; Stripe is the owner track) |
 | 16 | Admin, Security & Observability | Not started |
-| 17 | Pilot, Hardening & Deployment | Not started |
+| 17 | Pilot, Hardening & Deployment | Partial — Cloudflare Worker + KV live; Instagram/TikTok/Facebook engines still stubbed |
+
+Onboarding and the 17 October 2026 engine sprint: [PRD.md](./PRD.md), [TEAM_SPRINT.md](./TEAM_SPRINT.md), [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Phase 1 — Repository & Architecture Foundation
 

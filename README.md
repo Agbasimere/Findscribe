@@ -2,7 +2,18 @@
 
 Discover what is performing, transcribe it, and turn the pattern into a reusable template.
 
-Web-only v1. Next.js App Router, TypeScript, Tailwind. Backend (Firebase, Cloud Run, Stripe, STT/LLM) lands in later phases — see [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md).
+Production: [https://findscribe.agbasimere.workers.dev](https://findscribe.agbasimere.workers.dev)
+
+## Docs (start here)
+
+| Doc | For |
+|---|---|
+| [docs/PRD.md](docs/PRD.md) | Product, status, tech stack, ship bar |
+| [docs/TEAM_SPRINT.md](docs/TEAM_SPRINT.md) | Who owns which platform, GitHub issues, **17 Oct 2026** deadline |
+| [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | Branches, PRs, review rules (owner merges) |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Layers and routes |
+| [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md) | Historical phase list |
+| [docs/FEATURE_TEST.md](docs/FEATURE_TEST.md) | Manual QA |
 
 ## Quick start
 
@@ -12,7 +23,7 @@ cp .env.example apps/web/.env.local
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000). Node 20+, pnpm 10.
 
 ## Scripts
 
@@ -23,11 +34,8 @@ Open [http://localhost:3000](http://localhost:3000).
 | `pnpm check` | Typecheck |
 | `pnpm lint` | ESLint |
 | `pnpm test` | Unit tests |
+| `pnpm run deploy` | OpenNext → Cloudflare Worker (**owner only**; not `pnpm deploy`) |
 
 ## Visual source of truth
 
 Figma screens live in [`/design`](design/). Recreate those layouts; do not invent replacements for screens that already exist.
-
-## Architecture
-
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

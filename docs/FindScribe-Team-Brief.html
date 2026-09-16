@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FindScribe — Team brief</title>
+  <style>
+    @page { size: 13.333in 7.5in; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #0b1c30; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: #0f172a;
+    }
+    .slide {
+      width: 13.333in;
+      height: 7.5in;
+      padding: 0.62in 0.7in 0.55in;
+      page-break-after: always;
+      break-after: page;
+      position: relative;
+      overflow: hidden;
+      background: #fff;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+    .slide.dark {
+      background: #0b1c30;
+      color: #f8fafc;
+    }
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #b51c00;
+      margin-bottom: 10px;
+    }
+    .dark .eyebrow { color: #ff8a73; }
+    h1 {
+      font-size: 42px;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 750;
+    }
+    h2 {
+      font-size: 32px;
+      letter-spacing: -0.03em;
+      font-weight: 750;
+      margin-bottom: 18px;
+    }
+    .sub {
+      margin-top: 14px;
+      font-size: 18px;
+      line-height: 1.45;
+      color: #475569;
+      max-width: 11.2in;
+    }
+    .dark .sub { color: #cbd5e1; }
+    .footer {
+      position: absolute;
+      left: 0.7in;
+      right: 0.7in;
+      bottom: 0.32in;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    .dark .footer { color: #64748b; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; }
+    .card {
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px 18px;
+      background: #fff;
+    }
+    .card h3 { font-size: 16px; margin-bottom: 8px; }
+    .card p, .card li { font-size: 13.5px; line-height: 1.4; color: #334155; }
+    .card ul { padding-left: 16px; }
+    .card.red { border-color: #fecaca; background: #fff7f5; }
+    .card.red h3 { color: #b51c00; }
+    .pill {
+      display: inline-block;
+      background: #b51c00;
+      color: #fff;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+    th {
+      text-align: left;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #64748b;
+      padding: 8px 10px 10px 0;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    td {
+      padding: 9px 12px 9px 0;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+    }
+    .done { color: #047857; font-weight: 700; }
+    .todo { color: #b51c00; font-weight: 700; }
+    .muted { color: #64748b; }
+    code {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 12.5px;
+      background: #f1f5f9;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+    .loop {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+      align-items: center;
+    }
+    .loop span {
+      flex: 1;
+      text-align: center;
+      background: #0b1c30;
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px 8px;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .loop i { color: #b51c00; font-style: normal; font-size: 22px; font-weight: 800; }
+    ol.steps { margin-left: 22px; }
+    ol.steps li { margin: 8px 0; font-size: 16px; line-height: 1.4; }
+    .big-date {
+      font-size: 28px;
+      font-weight: 800;
+      color: #b51c00;
+      letter-spacing: -0.03em;
+      margin: 8px 0 18px;
+    }
+  </style>
+</head>
+<body>
+
+<section class="slide dark">
+  <p class="eyebrow">FindScribe · Team kickoff</p>
+  <h1 style="font-size:56px;max-width:11in;margin-top:28px;">Find. Transcribe.<br>Templatize.</h1>
+  <p class="sub">Onboarding brief for three platform engineers. YouTube is live. Instagram, TikTok, and Facebook are the remaining engines.</p>
+  <p class="pill" style="margin-top:28px;">Hard ship date · Friday 17 October 2026 · 18:00 WAT</p>
+  <p class="sub" style="margin-top:22px;font-size:15px;">github.com/Agbasimere/Findscribe &nbsp;·&nbsp; findscribe.agbasimere.workers.dev</p>
+  <div class="footer"><span>FindScribe</span><span>1 / 12</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Product</p>
+  <h2>What we are building</h2>
+  <p class="sub" style="margin:0 0 22px;">Creators copy what already works. FindScribe is the workspace that does the loop in one product.</p>
+  <div class="loop">
+    <span>1. Find viral posts</span><i>→</i>
+    <span>2. Transcribe</span><i>→</i>
+    <span>3. Templatize</span>
+  </div>
+  <div class="grid-3" style="margin-top:28px;">
+    <div class="card"><h3>Signed-in creators</h3><p>Full /app workspace. 15 starter credits. Search, transcribe, templatize cost 1 credit each on success only.</p></div>
+    <div class="card"><h3>UI is already built</h3><p>Landing, dashboard, search, transcripts, templates, billing shell. New work is engines behind the same screens.</p></div>
+    <div class="card red"><h3>The gap</h3><p>YouTube works in production. Instagram, TikTok, and Facebook still show Soon and return 501.</p></div>
+  </div>
+  <div class="footer"><span>FindScribe</span><span>2 / 12</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Status</p>
+  <h2>What is already done</h2>
+  <table>
+    <tr><th>Area</th><th>Status</th></tr>
+    <tr><td>Monorepo, Next.js 15 app shell, landing, mobile layout</td><td class="done">Done</td></tr>
+    <tr><td>Firebase email/password auth · HttpOnly JWT session</td><td class="done">Done</td></tr>
+    <tr><td>Credit ledger (reserve / consume / refund)</td><td class="done">Done</td></tr>
+    <tr><td>Provider adapter interface + registry</td><td class="done">Done</td></tr>
+    <tr><td>YouTube search, creators, URL ingest, captions</td><td class="done">Done</td></tr>
+    <tr><td>Heuristic templatize, JSON export, libraries</td><td class="done">Done</td></tr>
+    <tr><td>Cloudflare Worker + KV production deploy</td><td class="done">Done</td></tr>
+    <tr><td>Instagram / TikTok / Facebook engines</td><td class="todo">Not started</td></tr>
+    <tr><td>Stripe Checkout</td><td class="todo">Owner track</td></tr>
+  </table>
+  <div class="footer"><span>FindScribe</span><span>3 / 12</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Status</p>
+  <h2>Out of scope until after 17 Oct</h2>
+  <div class="grid-2" style="margin-top:8px;">
+    <div class="card">
+      <h3>Do not build</h3>
+      <ul>
+        <li>Speech-to-text from raw audio (Whisper / Gemini)</li>
+        <li>LLM “AI breakdown” of transcripts</li>
+        <li>CSV / XLSX extract</li>
+        <li>Admin console, Sentry, PostHog</li>
+        <li>Native mobile apps</li>
+        <li>Redesigning landing or the app shell</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <h3>If captions do not exist</h3>
+      <p>Throw <code>NO_CAPTIONS</code>. The paste / SRT upload UI already exists. Do not invent STT in this sprint. Failed API calls must not consume credits.</p>
+      <p style="margin-top:12px;">Official documented APIs only. No login-wall scrapers.</p>
+    </div>
+  </div>
+  <div class="footer"><span>FindScribe</span><span>4 / 12</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Stack</p>
+  <h2>Tech stack</h2>
+  <table>
+    <tr><th>Layer</th><th>Choice</th></tr>
+    <tr><td>App</td><td>TypeScript · Next.js 15 App Router · React 19 · Tailwind v4</td></tr>
+    <tr><td>Monorepo</td><td>pnpm 10 · Turborepo · <code>packages/shared</code> Zod contracts</td></tr>
+    <tr><td>Auth</td><td>Firebase email/password · HttpOnly JWT (<code>jose</code>)</td></tr>
+    <tr><td>Data</td><td>Cloudflare KV in prod · <code>.data/*.json</code> locally</td></tr>
+    <tr><td>Host</td><td>OpenNext Cloudflare Worker</td></tr>
+    <tr><td>YouTube (reference)</td><td>Data API v3 + player fallback · <code>apps/web/src/lib/providers/youtube/</code></td></tr>
+    <tr><td>Billing (planned)</td><td>Stripe Checkout + webhooks · owner only</td></tr>
+  </table>
+  <p class="sub" style="margin-top:16px;font-size:15px;">Do not add a new framework. Prefer <code>fetch</code>. Code must run on Cloudflare Workers.</p>
+  <div class="footer"><span>FindScribe</span><span>5 / 12</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Team</p>
+  <h2>Who owns what</h2>
+  <div class="grid-4">
+    <div class="card red"><h3>Dev A · Instagram</h3><p><code>providers/instagram/</code><br>Full adapter for IG only.</p></div>
+    <div class="card red"><h3>Dev B · TikTok</h3><p><code>providers/tiktok/</code><br>Full adapter for TT only.</p></div>
+    <div class="card red"><h3>Dev C · Facebook</h3><p><code>providers/facebook/</code><br>Full adapter for FB only.</p></div>
+    <div class="card"><h3>Kay · Owner</h3><p>YouTube · Stripe · secrets · PR review · merge · deploy</p></div>
+  </div>
+  <p class="sub" style="margin-top:22px;">Stay in your folder. Do not edit another platform, credit math, or auth. Copy the YouTube file split: <code>adapter</code>, <code>normalize</code>, <code>client</code>, captions.</p>
+  <div class="footer"><span>FindScribe</span><span>6 / 12</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Contract</p>
+  <h2>What “an engine” means</h2>
+  <p class="sub" style="margin:0 0 14px;">Implement <code>ProviderAdapter</code>. Turn on capabilities only for methods that work.</p>
+  <table>
+    <tr><th>Priority</th><th>Capability</th><th>User outcome</th></tr>
+    <tr><td class="todo">P0 · 3 Oct</td><td><code>resolveSource</code> <code>getContent</code> <code>getCaptions</code></td><td>Paste a public URL → transcript</td></tr>
+    <tr><td>P1 · 10 Oct</td><td><code>searchContent</code></td><td>Viral Searches returns real cards</td></tr>
+    <tr><td>P2 · 17 Oct</td><td><code>searchCreators</code> <code>listCreatorContent</code></td><td>Creators + “see their videos”</td></tr>
+  </table>
+  <p class="sub" style="margin-top:16px;font-size:15px;">If official keyword search is blocked by app review, P1 stays 501 with a note on the issue. <strong>P0 cannot slip.</strong></p>
+  <div class="footer"><span>FindScribe</span><span>7 / 12</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Tickets</p>
+  <h2>Eight issues per developer</h2>
+  <p class="sub" style="margin:0 0 12px;">Same list three times — Instagram, TikTok, Facebook. One issue → one PR when possible.</p>
+  <table>
+    <tr><th>#</th><th>Issue</th><th>Gate</th></tr>
+    <tr><td>1</td><td>Spike: official API path, ToS-safe yes/no for search vs URL ingest</td><td>G1 · 22 Sep</td></tr>
+    <tr><td>2</td><td>Adapter skeleton + fixture tests, registered in <code>registry.ts</code></td><td>G1 · 22 Sep</td></tr>
+    <tr><td>3</td><td>P0 <code>resolveSource</code> + <code>getContent</code></td><td>G2 · 3 Oct</td></tr>
+    <tr><td>4</td><td>P0 captions or clean <code>NO_CAPTIONS</code> → paste UI</td><td>G2 · 3 Oct</td></tr>
+    <tr><td>5</td><td>P1 <code>searchContent</code> (or written API block)</td><td>G3 · 10 Oct</td></tr>
+    <tr><td>6</td><td>P2 creators + list posts</td><td>G4 · 17 Oct</td></tr>
+    <tr><td>7</td><td>Tests + FEATURE_TEST section (no live network in CI)</td><td>G4 · 17 Oct</td></tr>
+    <tr><td>8</td><td>Quota mapping, Workers-safe fetch, env names for Wrangler</td><td>G4 · 17 Oct</td></tr>
+  </table>
+  <div class="footer"><span>FindScribe</span><span>8 / 12</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">GitHub</p>
+  <h2>How we ship (you do not merge)</h2>
+  <div class="grid-2">
+    <div>
+      <ol class="steps">
+        <li>Branch from <code>main</code>: <code>feat/instagram-p0-ingest</code></li>
+        <li>Stay in your platform folder</li>
+        <li>Open a PR using the template, link <code>Closes #n</code></li>
+        <li>Owner reviews within one business day</li>
+        <li>Owner squash-merges. You never push <code>main</code></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>PR is rejected if</h3>
+      <ul>
+        <li><code>pnpm check / lint / test</code> fail</li>
+        <li>Secrets or live tokens in git</li>
+        <li>You edited YouTube, Stripe, or another engine</li>
+        <li>Capabilities enabled for methods that 501</li>
+        <li>Failed calls consume credits</li>
+      </ul>
+      <p style="margin-top:12px;font-size:13.5px;color:#334155;">Deploy is owner-only: <code>pnpm run deploy</code> from <code>apps/web</code>.</p>
+    </div>
+  </div>
+  <div class="footer"><span>FindScribe</span><span>9 / 12</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Calendar</p>
+  <h2>Strict gates · 18:00 WAT</h2>
+  <p class="big-date">Ship: Friday 17 October 2026</p>
+  <table>
+    <tr><th>Gate</th><th>Date</th><th>Must be merged to main</th></tr>
+    <tr><td>G0 Kickoff</td><td>Wed 16 Sep</td><td>Access, clone, <code>pnpm dev</code>, issues assigned</td></tr>
+    <tr><td>G1 Spike</td><td>Fri 22 Sep</td><td>API decision + compiling stub</td></tr>
+    <tr><td>G2 P0</td><td>Fri 3 Oct</td><td>Public URL → transcript or paste recovery</td></tr>
+    <tr><td>G3 P1</td><td>Fri 10 Oct</td><td>Search live, or documented API block</td></tr>
+    <tr><td>G4 Ship</td><td>Fri 17 Oct</td><td>Tests, FEATURE_TEST, production</td></tr>
+  </table>
+  <p class="sub" style="margin-top:14px;font-size:15px;">Merge freeze Thu 16 Oct 18:00. Miss G1 by 48h with no issue comment → platform is reassigned. G4 missed → that platform stays Soon.</p>
+  <div class="footer"><span>FindScribe</span><span>10 / 12</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">Owner</p>
+  <h2>What Kay is doing in parallel</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Before they clone</h3>
+      <ul>
+        <li>Push current product + these docs to <code>main</code></li>
+        <li>Branch protection: PR required, owner merge only</li>
+        <li>Create 24 GitHub issues (8 × 3) and assign</li>
+        <li>Invite write access, not admin</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Through 17 Oct</h3>
+      <ul>
+        <li>YouTube API key / caption reliability</li>
+        <li>Stripe test Checkout replacing free packs</li>
+        <li>Meta + TikTok developer apps and secrets</li>
+        <li>Review SLA: 1 business day · Friday 15-min demos</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>FindScribe</span><span>11 / 12</span></div>
+</section>
+
+<section class="slide dark">
+  <p class="eyebrow">Success bar</p>
+  <h1 style="margin-top:12px;">Done on 17 Oct only if all three are true</h1>
+  <ol class="steps" style="margin-top:28px;font-size:20px;line-height:1.55;">
+    <li>Instagram, TikTok, <em>and</em> Facebook: paste a public URL → saved transcript (captions or paste recovery). No 501.</li>
+    <li>If the official API allows discovery, Viral Search returns real cards and charges 1 credit on success only.</li>
+    <li><code>pnpm check</code>, <code>lint</code>, and <code>test</code> pass on main. No secrets in git.</li>
+  </ol>
+  <p class="sub" style="margin-top:28px;">Full write-up: docs/PRD.md · docs/TEAM_SPRINT.md · docs/CONTRIBUTING.md</p>
+  <div class="footer"><span>FindScribe</span><span>12 / 12</span></div>
+</section>
+
+</body>
+</html>
