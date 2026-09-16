@@ -31,7 +31,7 @@ export function ChatComposer({
       className={cn(
         "mx-auto flex w-full items-end gap-2 border",
         landing &&
-          "max-w-[720px] rounded-full border-black/10 bg-white px-4 py-2 shadow-[0_8px_30px_rgb(0_0_0/0.06)]",
+          "max-w-[720px] rounded-[24px] border-black/10 bg-white px-3 py-2 shadow-[0_8px_30px_rgb(0_0_0/0.06)] sm:rounded-full sm:px-4",
         claude && "max-w-[720px] rounded-[28px] border-line bg-[var(--fs-composer)] px-3 py-2",
         !landing && !claude && "max-w-2xl rounded-[28px] border-line bg-white px-3 py-2",
       )}

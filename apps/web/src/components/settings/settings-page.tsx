@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -167,7 +167,7 @@ function Segmented<T extends string>({
   options: { id: T; label: string }[];
 }) {
   return (
-    <div className="inline-flex rounded-lg bg-[var(--fs-hover)] p-0.5">
+    <div className="inline-flex max-w-full flex-wrap rounded-lg bg-[var(--fs-hover)] p-0.5">
       {options.map((option) => (
         <button
           key={option.id}
@@ -194,21 +194,145 @@ function SelectField<T extends string>({
   onChange: (value: T) => void;
   options: { id: T; label: string }[];
 }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const selected = options.find((option) => option.id === value)?.label ?? options[0]?.label;
+
+  useEffect(() => {
+    function onPointer(event: PointerEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    }
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
   return (
-    <label className="relative inline-flex items-center text-[14px] text-ink">
-      <select
-        value={value}
-        onChange={(event) => onChange(event.target.value as T)}
-        className="appearance-none bg-transparent pr-5 text-right outline-none"
+    <div ref={rootRef} className="relative inline-flex justify-start sm:justify-end">
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((current) => !current)}
+        className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-[14px] text-ink hover:bg-[var(--fs-hover)]"
       >
-        {options.map((option) => (
-          <option key={option.id} value={option.id} className="bg-surface text-ink">
-            {option.label}
-          </option>
-        ))}
-      </select>
-      <ChevronDown className="pointer-events-none absolute right-0 h-3.5 w-3.5 text-muted" strokeWidth={1.6} />
-    </label>
+        <span>{selected}</span>
+        <ChevronDown className={cn("h-3.5 w-3.5 text-muted transition-transform", open && "rotate-180")} strokeWidth={1.6} />
+      </button>
+      {open ? (
+        <ul
+          role="listbox"
+          className="absolute left-0 top-[calc(100%+4px)] z-40 min-w-[168px] overflow-hidden rounded-xl border border-line bg-canvas py-1 shadow-[0_16px_40px_rgb(0_0_0/0.28)] sm:left-auto sm:right-0"
+        >
+          {options.map((option) => {
+            const active = option.id === value;
+            return (
+              <li key={option.id}>
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={active}
+                  onClick={() => {
+                    onChange(option.id);
+                    setOpen(false);
+                  }}
+                  className={cn(
+                    "flex w-full px-3 py-2 text-left text-[14px]",
+                    active ? "bg-[var(--fs-hover-strong)] text-ink" : "text-ink hover:bg-[var(--fs-hover)]",
+                  )}
+                >
+                  {option.label}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
+
+function MobileSectionMenu({
+  section,
+  onChange,
+}: {
+  section: SectionId;
+  onChange: (id: SectionId) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const title = NAV.flatMap((group) => group.items).find((item) => item.id === section)?.label ?? "Settings";
+
+  useEffect(() => {
+    function onPointer(event: PointerEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    }
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  return (
+    <div ref={rootRef} className="relative min-w-0 sm:hidden">
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((current) => !current)}
+        className="inline-flex max-w-full items-center gap-1 rounded-lg px-1.5 py-1 text-[15px] text-ink hover:bg-[var(--fs-hover)]"
+      >
+        <span className="truncate">{title}</span>
+        <ChevronDown className={cn("h-4 w-4 shrink-0 text-muted transition-transform", open && "rotate-180")} strokeWidth={1.6} />
+      </button>
+      {open ? (
+        <div
+          role="listbox"
+          className="absolute left-0 top-[calc(100%+6px)] z-50 max-h-[min(72vh,560px)] w-[min(280px,calc(100vw-2.5rem))] overflow-y-auto overflow-x-hidden rounded-xl border border-line bg-canvas py-1.5 shadow-[0_16px_40px_rgb(0_0_0/0.35)]"
+        >
+          {NAV.map((group) => (
+            <div key={group.label} className="px-1.5 py-1">
+              <p className="px-2 pb-1 text-[11px] text-muted">{group.label}</p>
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                const active = item.id === section;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="option"
+                    aria-selected={active}
+                    onClick={() => {
+                      onChange(item.id);
+                      setOpen(false);
+                    }}
+                    className={cn(
+                      "flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left text-[14px]",
+                      active ? "bg-[var(--fs-hover-strong)] text-ink" : "text-ink hover:bg-[var(--fs-hover)]",
+                    )}
+                  >
+                    <Icon className="h-4 w-4 shrink-0 opacity-80" strokeWidth={1.6} />
+                    <span className="flex-1">{item.label}</span>
+                    {item.soon ? <span className="text-[10px] text-muted-2">Soon</span> : null}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      ) : null}
+    </div>
   );
 }
 
@@ -321,14 +445,14 @@ export function SettingsPage() {
 
   const panel = (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/55 p-3 sm:p-6"
+      className="fixed inset-0 z-[70] flex items-stretch justify-center bg-black/55 p-0 sm:items-center sm:p-6"
       onClick={close}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="settings-title"
-        className="flex h-full max-h-[840px] w-full max-w-[980px] overflow-hidden rounded-2xl border border-line bg-canvas text-ink shadow-[0_24px_80px_rgb(0_0_0/0.55)]"
+        className="flex h-full w-full max-w-[980px] overflow-hidden border-0 bg-canvas text-ink sm:max-h-[840px] sm:rounded-2xl sm:border sm:border-line sm:shadow-[0_24px_80px_rgb(0_0_0/0.55)]"
         onClick={(event) => event.stopPropagation()}
       >
         <aside className="hidden w-[232px] shrink-0 flex-col border-r border-line bg-sidebar sm:flex">
@@ -380,23 +504,11 @@ export function SettingsPage() {
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="flex h-12 items-center justify-between gap-3 border-b border-line px-4 sm:px-6">
             <div className="flex min-w-0 items-center gap-2">
-              <label className="sm:hidden">
-                <span className="sr-only">Section</span>
-                <select
-                  value={section}
-                  onChange={(event) => setSection(event.target.value as SectionId)}
-                  className="bg-transparent text-[15px] text-ink outline-none"
-                >
-                  {NAV.flatMap((group) => group.items).map((item) => (
-                    <option key={item.id} value={item.id} className="bg-surface">
-                      {item.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <h1 id="settings-title" className="hidden truncate text-[16px] text-ink sm:block">
+              <h1 id="settings-title" className="sr-only">
                 {title}
               </h1>
+              <MobileSectionMenu section={section} onChange={setSection} />
+              <p className="hidden truncate text-[16px] text-ink sm:block">{title}</p>
             </div>
             <button
               type="button"

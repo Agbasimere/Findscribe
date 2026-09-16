@@ -22,7 +22,7 @@ export function LandingChatPreview({ tone = "light" }: { tone?: "light" | "dark"
         value={draft}
         onChange={setDraft}
         onSubmit={goToWorkspace}
-        placeholder="Find viral YouTube videos about personal finance…"
+        placeholder="Find viral YouTube videos…"
       />
       <div className="mt-4 flex flex-wrap justify-center gap-2">
         {STARTER_PROMPTS.map((prompt) => (

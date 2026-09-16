@@ -3,15 +3,6 @@ import { LandingFooter } from "@/components/landing/landing-footer";
 import { LandingHeader } from "@/components/landing/landing-header";
 import { LandingHero } from "@/components/landing/landing-hero";
 import { LandingPricing } from "@/components/landing/landing-pricing";
-import { PlatformLogo } from "@/components/brand/platform-logos";
-import type { Platform } from "@findscribe/shared";
-
-const platforms: { platform: Platform; label: string }[] = [
-  { platform: "youtube", label: "YouTube" },
-  { platform: "instagram", label: "Instagram" },
-  { platform: "tiktok", label: "TikTok" },
-  { platform: "facebook", label: "Facebook" },
-];
 
 const steps = [
   {
@@ -84,23 +75,6 @@ export function LandingPage() {
 
       <main>
         <LandingHero />
-
-        <section className="border-y border-black/[0.06] py-8">
-          <div className="mx-auto flex max-w-[1120px] flex-col items-center gap-6 px-5 md:px-8">
-            <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#8a8a8a]">Search what’s winning on</p>
-            <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
-              {platforms.map((item) => (
-                <div
-                  key={item.platform}
-                  className="flex items-center gap-2.5 text-[14px] font-medium text-[#111] transition duration-300 hover:-translate-y-0.5 hover:text-brand"
-                >
-                  <PlatformLogo platform={item.platform} size={22} />
-                  {item.label}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         <section id="product" className="scroll-mt-24 grid lg:grid-cols-2">
           <div className="fs-landing-media h-[420px] lg:h-auto lg:min-h-[560px]">
