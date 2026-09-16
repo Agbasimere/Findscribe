@@ -21,7 +21,7 @@ export function PlatformPicker({
   capability: ProviderCapability;
 }) {
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+    <div className="grid grid-cols-2 gap-2 sm:gap-4 md:grid-cols-4">
       {platforms.map((item, index) => {
         const selected = value === item.id;
         const live = providerSupports(item.id, capability);
@@ -38,7 +38,7 @@ export function PlatformPicker({
             <span className="fs-platform-mark">
               <PlatformLogo platform={item.id} size={28} />
             </span>
-            <span className={cn("text-sm font-medium", selected ? "text-brand" : "text-ink")}>{item.label}</span>
+            <span className="text-sm font-medium text-ink">{item.label}</span>
           </button>
         );
       })}

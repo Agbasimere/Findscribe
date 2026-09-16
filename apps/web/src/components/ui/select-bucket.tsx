@@ -77,7 +77,7 @@ export function SelectBucket<T extends string>({
                   }}
                   className={cn(
                     "flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors",
-                    active ? "bg-red-50 font-medium text-brand" : "text-ink hover:bg-canvas",
+                    active ? "bg-canvas font-medium text-ink" : "text-ink hover:bg-canvas",
                   )}
                 >
                   {option.label}

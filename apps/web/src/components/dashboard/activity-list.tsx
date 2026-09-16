@@ -37,15 +37,15 @@ export function ActivityList({
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-canvas-2 text-slate-500">
               <Icon className="h-4 w-4" />
             </span>
-            <Link href={item.href} className="min-w-0 flex-1 hover:text-brand">
-              <p className="truncate text-sm font-semibold text-ink">{item.title}</p>
+            <Link href={item.href} className="min-w-0 flex-1 hover:text-ink">
+              <p className="truncate text-sm font-medium text-ink">{item.title}</p>
               <p className="mt-0.5 text-xs text-muted">
                 {activityMeta[item.kind]} · {item.occurredAgo}
               </p>
             </Link>
             <Link
               href={item.href}
-              className="grid h-8 w-8 place-items-center rounded-md text-slate-400 hover:bg-canvas hover:text-brand"
+              className="grid h-8 w-8 place-items-center rounded-md text-slate-400 hover:bg-canvas hover:text-ink"
               aria-label={`Open ${item.title}`}
             >
               <ArrowUpRight className="h-4 w-4" />

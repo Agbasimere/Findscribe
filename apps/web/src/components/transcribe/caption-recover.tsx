@@ -24,8 +24,8 @@ export function CaptionRecover({
 
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-ink/40 p-4">
-      <div className="w-full max-w-lg rounded-2xl bg-surface p-6 shadow-[0_24px_80px_rgb(15_23_42/0.25)]">
-        <h3 className="text-lg font-semibold text-ink">Captions are blocked on this video</h3>
+      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-surface p-4 shadow-[0_24px_80px_rgb(15_23_42/0.25)] sm:p-6">
+        <h3 className="text-lg font-medium text-ink">Captions are blocked on this video</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">
           YouTube listed captions but would not send the caption file. Open the video, click{" "}
           <span className="font-medium text-ink">… → Show transcript</span>, copy it, and paste it here. Or upload an
@@ -35,7 +35,7 @@ export function CaptionRecover({
         <Link
           href={item.watchUrl}
           target="_blank"
-          className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand"
+          className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-ink underline-offset-4 hover:underline"
         >
           Open on YouTube
           <ExternalLink className="h-3.5 w-3.5" />
@@ -43,7 +43,7 @@ export function CaptionRecover({
         <div className="mt-4">
           <FieldLabel>Paste transcript</FieldLabel>
           <textarea
-            className="min-h-36 w-full rounded-[10px] border border-line px-3.5 py-3 text-sm outline-none focus:border-brand/40 focus:ring-2 focus:ring-brand/15"
+            className="min-h-36 w-full rounded-xl border border-line px-3.5 py-3 text-sm outline-none focus:border-ink/25 focus:ring-2 focus:ring-ink/8"
             placeholder="Paste the YouTube transcript…"
             value={pastedText}
             onChange={(event) => setPastedText(event.target.value)}
@@ -51,7 +51,7 @@ export function CaptionRecover({
         </div>
         <div className="mt-3">
           <FieldLabel>Or upload SRT / VTT / TXT</FieldLabel>
-          <label className="flex h-11 cursor-pointer items-center gap-2 rounded-[10px] border border-dashed border-line px-3 text-sm text-muted hover:bg-canvas">
+          <label className="flex h-11 cursor-pointer items-center gap-2 rounded-xl border border-dashed border-line px-3 text-sm text-muted hover:bg-canvas">
             <Upload className="h-4 w-4" />
             {fileName || "Choose a caption file"}
             <input
@@ -67,7 +67,7 @@ export function CaptionRecover({
             />
           </label>
         </div>
-        <div className="mt-5 flex justify-end gap-2">
+        <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <Button variant="outline" onClick={onClose} disabled={pending}>
             Cancel
           </Button>

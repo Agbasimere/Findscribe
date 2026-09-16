@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { HomeDashboard } from "@/components/dashboard/home-dashboard";
+import { ChatWorkspace } from "@/components/chat/chat-workspace";
 
-export const metadata: Metadata = { title: "Home" };
+export const metadata: Metadata = { title: "Chat" };
 
-export default function DashboardHomePage() {
-  return <HomeDashboard />;
+export default function ChatHomePage() {
+  return <ChatWorkspace />;
 }

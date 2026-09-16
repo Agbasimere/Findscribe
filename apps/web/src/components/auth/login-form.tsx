@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { PublicUser } from "@findscribe/shared";
 import { FieldLabel, PasswordInput, Input } from "@/components/ui/input";
@@ -9,7 +8,6 @@ import { Spinner } from "@/components/ui/spinner";
 import { useAuth } from "@/components/auth/auth-provider";
 
 export function LoginForm() {
-  const router = useRouter();
   const { applyUser } = useAuth();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -35,8 +33,10 @@ export function LoginForm() {
         return;
       }
       applyUser(data.user);
-      router.push("/app");
-      router.refresh();
+      const next = new URL(window.location.href).searchParams.get("next");
+      window.location.assign(
+        next && next.startsWith("/app") && !next.startsWith("//") ? next : "/app",
+      );
     } catch {
       setError("Unable to sign in. Check your connection and try again.");
     } finally {
@@ -45,7 +45,7 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
+    <form onSubmit={onSubmit} className="w-full min-w-0 space-y-4">
       <div>
         <FieldLabel>Email</FieldLabel>
         <Input name="email" type="email" autoComplete="email" required placeholder="you@studio.com" />
@@ -64,14 +64,14 @@ export function LoginForm() {
         type="submit"
         disabled={pending}
         aria-busy={pending}
-        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-landing-cta text-[14px] font-semibold tracking-[0.7px] text-white disabled:opacity-60"
+        className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#111] text-[14px] font-medium text-white disabled:opacity-60"
       >
         {pending ? <Spinner className="h-[18px] w-[18px]" /> : null}
         {pending ? "Signing in…" : "Log in"}
       </button>
       <p className="text-center text-sm text-muted">
         New here?{" "}
-        <Link href="/signup" className="font-semibold text-landing-cta">
+        <Link href="/signup" className="font-medium text-[#111]">
           Create an account
         </Link>
       </p>

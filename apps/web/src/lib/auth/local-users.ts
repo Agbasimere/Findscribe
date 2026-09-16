@@ -1,7 +1,6 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { randomBytes, scrypt as scryptCallback, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
+import { readJsonStore, writeJsonStore } from "@/lib/json-store";
 
 const scrypt = promisify(scryptCallback);
 
@@ -16,23 +15,14 @@ type StoredUser = {
 
 type Store = { users: Record<string, StoredUser> };
 
-function storePath() {
-  return path.join(process.cwd(), ".data", "users.json");
-}
+const STORE_PATH = ".data/users.json";
 
 async function readStore(): Promise<Store> {
-  try {
-    const raw = await readFile(storePath(), "utf8");
-    return JSON.parse(raw) as Store;
-  } catch {
-    return { users: {} };
-  }
+  return readJsonStore<Store>(STORE_PATH, { users: {} });
 }
 
 async function writeStore(store: Store) {
-  const dir = path.dirname(storePath());
-  await mkdir(dir, { recursive: true });
-  await writeFile(storePath(), JSON.stringify(store, null, 2), "utf8");
+  await writeJsonStore(STORE_PATH, store);
 }
 
 async function hashPassword(password: string, salt: string): Promise<string> {

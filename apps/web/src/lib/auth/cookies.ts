@@ -8,6 +8,18 @@ import {
   sessionCookieOptions,
 } from "@/lib/auth/session";
 
+function sessionForCookie(user: SessionUser): SessionUser {
+  return {
+    uid: user.uid,
+    email: user.email,
+    displayName: user.displayName,
+    isAnonymous: user.isAnonymous,
+    plan: user.plan,
+    guestActionsUsed: user.guestActionsUsed,
+    createdAt: user.createdAt,
+  };
+}
+
 export async function readSessionFromCookies(): Promise<SessionUser | null> {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!token) return null;
@@ -15,7 +27,7 @@ export async function readSessionFromCookies(): Promise<SessionUser | null> {
 }
 
 export async function applySession(response: NextResponse, user: SessionUser) {
-  const token = await encryptSession(user);
+  const token = await encryptSession(sessionForCookie(user));
   response.cookies.set(SESSION_COOKIE, token, sessionCookieOptions());
   return response;
 }

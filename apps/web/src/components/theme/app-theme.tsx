@@ -9,56 +9,92 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import {
+  DEFAULT_PREFS,
+  readPrefs,
+  resolveMotion,
+  resolveTheme,
+  writePrefs,
+  type WorkspacePrefs,
+} from "@/lib/settings/prefs";
 
-export type AppTheme = "light" | "dark";
-
-const STORAGE_KEY = "findscribe-theme";
-
-type ThemeContextValue = {
-  theme: AppTheme;
-  setTheme: (theme: AppTheme) => void;
+type PrefsContextValue = {
+  prefs: WorkspacePrefs;
+  resolvedTheme: "light" | "dark";
+  setPrefs: (patch: Partial<WorkspacePrefs>) => void;
 };
 
-const ThemeContext = createContext<ThemeContextValue | null>(null);
-
-function readStoredTheme(): AppTheme {
-  if (typeof window === "undefined") return "light";
-  try {
-    return window.localStorage.getItem(STORAGE_KEY) === "dark" ? "dark" : "light";
-  } catch {
-    return "light";
-  }
-}
+const PrefsContext = createContext<PrefsContextValue | null>(null);
 
 export function AppThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<AppTheme>("light");
+  const [prefs, setPrefsState] = useState<WorkspacePrefs>(DEFAULT_PREFS);
+  const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">("dark");
+  const [motion, setMotion] = useState<"system" | "reduced">("system");
 
   useEffect(() => {
-    setThemeState(readStoredTheme());
+    const next = readPrefs();
+    setPrefsState(next);
+    setResolvedTheme(resolveTheme(next.theme));
+    setMotion(resolveMotion(next.motion));
   }, []);
 
-  const setTheme = useCallback((next: AppTheme) => {
-    setThemeState(next);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      /* ignore quota / private mode */
+  useEffect(() => {
+    function sync() {
+      setResolvedTheme(resolveTheme(prefs.theme));
+      setMotion(resolveMotion(prefs.motion));
     }
+    sync();
+    const themeMq = window.matchMedia("(prefers-color-scheme: light)");
+    const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    themeMq.addEventListener("change", sync);
+    motionMq.addEventListener("change", sync);
+    return () => {
+      themeMq.removeEventListener("change", sync);
+      motionMq.removeEventListener("change", sync);
+    };
+  }, [prefs.theme, prefs.motion]);
+
+  const setPrefs = useCallback((patch: Partial<WorkspacePrefs>) => {
+    setPrefsState((current) => {
+      const next = { ...current, ...patch };
+      try {
+        writePrefs(next);
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
   }, []);
 
-  const value = useMemo(() => ({ theme, setTheme }), [theme, setTheme]);
+  const value = useMemo(
+    () => ({ prefs, resolvedTheme, setPrefs }),
+    [prefs, resolvedTheme, setPrefs],
+  );
 
   return (
-    <ThemeContext.Provider value={value}>
-      <div className="fs-app flex min-h-screen bg-canvas text-ink" data-theme={theme}>
+    <PrefsContext.Provider value={value}>
+      <div
+        className="fs-app flex h-dvh min-h-0 min-w-0 overflow-hidden bg-canvas text-ink"
+        data-theme={resolvedTheme}
+        data-font={prefs.chatFont}
+        data-motion={motion}
+      >
         {children}
       </div>
-    </ThemeContext.Provider>
+    </PrefsContext.Provider>
   );
 }
 
-export function useAppTheme() {
-  const context = useContext(ThemeContext);
-  if (!context) throw new Error("useAppTheme must be used within AppThemeProvider");
+export function useWorkspacePrefs() {
+  const context = useContext(PrefsContext);
+  if (!context) throw new Error("useWorkspacePrefs must be used within AppThemeProvider");
   return context;
+}
+
+export function useAppTheme() {
+  const { resolvedTheme, setPrefs } = useWorkspacePrefs();
+  return {
+    theme: resolvedTheme,
+    setTheme: (theme: "light" | "dark") => setPrefs({ theme }),
+  };
 }

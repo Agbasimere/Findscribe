@@ -45,7 +45,7 @@ export function ActionTrialButton({
         onClick={() => void onClick()}
         disabled={pending}
         aria-busy={pending}
-        className="mt-6 inline-flex h-11 items-center gap-2 rounded-[10px] bg-brand px-5 text-sm font-semibold text-white disabled:opacity-60"
+        className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-white disabled:opacity-60"
       >
         {pending ? <Spinner /> : null}
         {pending ? "Working…" : label}

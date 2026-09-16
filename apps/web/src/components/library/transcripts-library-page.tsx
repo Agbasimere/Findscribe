@@ -21,27 +21,28 @@ export function TranscriptsLibraryPage() {
   }, [applyUser]);
 
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-8 lg:px-10 lg:py-10">
-      <div className="mb-8 flex items-end justify-between gap-4">
+    <div className="fs-page">
+      <div className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
         <div>
-          <h1 className="text-[28px] font-bold tracking-tight text-ink">Transcripts</h1>
-          <p className="mt-1 text-sm text-muted">Captions, uploads, and pasted scripts saved to this account.</p>
+          <p className="fs-kicker">Library</p>
+          <h1 className="fs-page-title mt-2">Transcripts</h1>
+          <p className="mt-2 text-[15px] leading-relaxed text-muted">Captions, uploads, and pasted scripts saved to this account.</p>
         </div>
-        <Link href="/app/transcribe" className="text-sm font-semibold text-brand">
+        <Link href="/app/transcribe" className="text-sm font-medium text-ink underline-offset-4 hover:underline">
           + New transcript
         </Link>
       </div>
       {loading ? <p className="text-sm text-muted">Loading…</p> : null}
       {!loading && items.length === 0 ? (
-        <Card className="p-8 text-sm text-muted">
+        <Card className="p-6 text-sm text-muted sm:p-8">
           Nothing saved yet. Run a YouTube search and transcribe captions, or paste a script.
         </Card>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {items.map((item) => (
             <Link key={item.id} href={`/app/transcripts/${item.id}`}>
-              <Card className="h-full p-5 hover:border-brand/40">
-                <p className="text-sm font-semibold text-ink">{item.title}</p>
+              <Card className="h-full p-5 hover:border-black/15">
+                <p className="text-sm font-medium text-ink">{item.title}</p>
                 <p className="mt-2 line-clamp-3 text-sm text-muted">{item.text}</p>
                 <p className="mt-3 text-xs text-muted">
                   {item.sourceKind.replaceAll("_", " ")} · {formatRelativeTime(item.createdAt)}

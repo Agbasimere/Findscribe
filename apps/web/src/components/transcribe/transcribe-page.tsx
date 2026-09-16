@@ -84,13 +84,14 @@ export function TranscribePage() {
   }
 
   return (
-    <div className="mx-auto max-w-[760px] px-6 py-8 lg:px-10 lg:py-10">
-      <h1 className="text-[30px] font-bold tracking-tight text-ink">Transcribe</h1>
-      <p className="mt-2 text-[15px] text-muted">
+    <div className="fs-page fs-page--mid">
+      <p className="fs-kicker">Tools</p>
+      <h1 className="fs-page-title mt-2">Transcribe</h1>
+      <p className="mt-2 text-[15px] leading-relaxed text-muted">
         Pulls public YouTube captions through the mobile player. If a video has no captions, paste the on-page transcript or upload an SRT/VTT. Speech-to-text from raw audio waits until you add an AI key.
       </p>
 
-      <div className="mt-6 grid grid-cols-3 gap-3">
+      <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
         {modes.map((item) => {
           const Icon = item.icon;
           const selected = mode === item.id;
@@ -99,18 +100,18 @@ export function TranscribePage() {
               key={item.id}
               type="button"
               onClick={() => setMode(item.id)}
-              className={`fs-card flex flex-col items-center gap-2 px-3 py-4 text-sm font-medium ${
-                selected ? "border-brand ring-1 ring-brand" : ""
+              className={`fs-card flex flex-col items-center gap-2 px-1.5 py-3 text-center text-[11px] font-medium leading-tight sm:px-3 sm:py-4 sm:text-sm ${
+                selected ? "border-ink" : ""
               }`}
             >
-              <Icon className={`h-5 w-5 ${selected ? "text-brand" : "text-slate-500"}`} />
+              <Icon className={`h-5 w-5 ${selected ? "text-ink" : "text-slate-500"}`} />
               {item.label}
             </button>
           );
         })}
       </div>
 
-      <Card className="mt-6 p-6">
+      <Card className="mt-6 p-4 sm:p-6">
         {mode === "url" ? (
           <>
             <FieldLabel>YouTube video URL</FieldLabel>
@@ -145,7 +146,7 @@ export function TranscribePage() {
           <>
             <FieldLabel>Transcript text</FieldLabel>
             <textarea
-              className="min-h-40 w-full rounded-[10px] border border-line px-3.5 py-3 text-sm outline-none focus:border-brand/40 focus:ring-2 focus:ring-brand/15"
+              className="min-h-40 w-full rounded-xl border border-line px-3.5 py-3 text-sm outline-none focus:border-ink/25 focus:ring-2 focus:ring-ink/8"
               placeholder="Paste a script or captions…"
               value={pastedText}
               onChange={(event) => setPastedText(event.target.value)}
@@ -156,13 +157,13 @@ export function TranscribePage() {
           <FieldLabel>Title (optional)</FieldLabel>
           <Input value={title} onChange={(event) => setTitle(event.target.value)} placeholder="How I scaled to $10k/mo" />
         </div>
-        <div className="mt-5 flex flex-wrap items-center justify-end gap-3">
-          <p className="text-xs text-muted">
+        <div className="mt-5 flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
+          <p className="text-center text-xs text-muted sm:text-left">
             {user?.isAnonymous
               ? "Uses 1 of your free guest actions."
               : `Uses ${cost} credit${cost === 1 ? "" : "s"}. Existing videos are reused for free.`}
           </p>
-          <Button className="h-11 rounded-[10px] px-5" loading={pending} onClick={() => void onSubmit()}>
+          <Button className="h-11 w-full px-5 sm:w-auto" loading={pending} onClick={() => void onSubmit()}>
             {pending ? null : <FileText className="h-4 w-4" />}
             {pending ? "Transcribing…" : "Save transcript"}
           </Button>

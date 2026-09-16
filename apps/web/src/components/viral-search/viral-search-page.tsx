@@ -230,16 +230,17 @@ export function ViralSearchPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-8 lg:px-10 lg:py-10">
-      <header className="mb-8">
-        <h1 className="text-[30px] font-bold tracking-tight text-ink">Find Viral Content</h1>
-        <p className="mt-1.5 text-[15px] text-muted">
+    <div className="fs-page">
+      <header className="mb-6 sm:mb-8">
+        <p className="fs-kicker">Tools</p>
+        <h1 className="fs-page-title mt-2">Find Viral Content</h1>
+        <p className="mt-2 text-[15px] leading-relaxed text-muted">
           Live YouTube search. Other platforms stay gated. Results are real videos, not the old demo cards.
         </p>
       </header>
 
       <section className="mb-8">
-        <h2 className="mb-4 text-base font-semibold text-ink">1. Select Platform</h2>
+        <h2 className="mb-4 text-[15px] font-medium text-ink">1. Select platform</h2>
         <PlatformPicker
           value={platform}
           capability="searchContent"
@@ -251,8 +252,8 @@ export function ViralSearchPage() {
       </section>
 
       <section className="mb-10">
-        <h2 className="mb-4 text-base font-semibold text-ink">2. Filter & Search</h2>
-        <Card className="p-6">
+        <h2 className="mb-4 text-[15px] font-medium text-ink">2. Filter & search</h2>
+        <Card className="p-4 sm:p-6">
           <FieldLabel>Keywords or Hashtags</FieldLabel>
           <Input
             placeholder="e.g., SaaS growth, marketing hooks"
@@ -290,8 +291,8 @@ export function ViralSearchPage() {
           {channelId ? (
             <p className="mt-3 text-xs text-muted">Filtering to channel {channelId}.</p>
           ) : null}
-          <div className="mt-5 flex flex-wrap items-center justify-end gap-3">
-            <p className="text-xs text-muted">
+          <div className="mt-5 flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
+            <p className="text-center text-xs text-muted sm:text-left">
               {user?.isAnonymous
                 ? "Uses 1 of your free guest actions."
                 : `Uses ${searchCost} credit${searchCost === 1 ? "" : "s"}.`}
@@ -299,7 +300,7 @@ export function ViralSearchPage() {
             <Button
               variant="primary"
               size="md"
-              className="h-11 rounded-[10px] px-5"
+              className="h-11 w-full px-5 sm:w-auto"
               loading={pending}
               onClick={() => void onFindContent()}
             >
@@ -314,13 +315,13 @@ export function ViralSearchPage() {
       {searched ? (
         <section className="pb-8">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-base font-semibold text-ink">
+            <h2 className="text-[15px] font-medium text-ink">
               Live results ({results.length})
             </h2>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
-                className="h-9 rounded-[10px] border border-brand/30 px-3.5 text-sm font-medium text-brand hover:bg-red-50"
+                className="h-9 rounded-full border border-black/10 px-3.5 text-sm font-medium text-ink hover:bg-canvas"
                 onClick={() =>
                   downloadJsonFile("viral-search.json", {
                     keywords,
@@ -333,7 +334,7 @@ export function ViralSearchPage() {
               </button>
               <button
                 type="button"
-                className="h-9 rounded-[10px] border border-brand/30 px-3.5 text-sm font-medium text-brand hover:bg-red-50 disabled:opacity-50"
+                className="h-9 rounded-full border border-black/10 px-3.5 text-sm font-medium text-ink hover:bg-canvas disabled:opacity-50"
                 disabled={results.length === 0 || Boolean(busyId)}
                 onClick={() => void onTranscribeAll()}
               >
@@ -381,16 +382,16 @@ export function ViralSearchPage() {
                             className="h-7 w-7 rounded-full object-cover"
                           />
                         ) : (
-                          <span className="grid h-7 w-7 place-items-center rounded-full bg-slate-200 text-[10px] font-semibold">
+                          <span className="grid h-7 w-7 place-items-center rounded-full bg-canvas text-[10px] font-medium">
                             {item.creatorHandle.slice(0, 1)}
                           </span>
                         )}
-                        <span className="text-sm font-medium text-ink">{item.creatorHandle}</span>
+                        <span className="min-w-0 truncate text-sm font-medium text-ink">{item.creatorHandle}</span>
                         {item.verified ? (
                           <BadgeCheck className="h-4 w-4 fill-brand text-white" />
                         ) : null}
                       </div>
-                      <p className="line-clamp-2 min-h-10 text-sm font-semibold leading-snug text-ink">
+                      <p className="line-clamp-2 min-h-10 text-sm font-medium leading-snug text-ink">
                         {item.title}
                       </p>
                       <div className="mt-4 grid grid-cols-3 text-center">
@@ -400,7 +401,7 @@ export function ViralSearchPage() {
                           [item.commentsLabel, "Cmnts"],
                         ].map(([value, label]) => (
                           <div key={label}>
-                            <p className="text-sm font-bold text-ink">{value}</p>
+                            <p className="text-sm font-medium text-ink">{value}</p>
                             <p className="text-[11px] text-muted">{label}</p>
                           </div>
                         ))}
@@ -412,7 +413,7 @@ export function ViralSearchPage() {
                           onClick={() => {
                             downloadJsonFile(`${source.ref.sourceId}.json`, source);
                           }}
-                          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[10px] bg-sky text-sm font-medium text-sky-deep hover:bg-[#dbeafe] disabled:opacity-50"
+                          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-black/10 text-sm font-medium text-ink hover:bg-canvas disabled:opacity-50"
                         >
                           <FileSpreadsheet className="h-3.5 w-3.5" />
                           Extract
@@ -421,7 +422,7 @@ export function ViralSearchPage() {
                           type="button"
                           disabled={busyId === source.ref.sourceId}
                           onClick={() => void onTemplate(source)}
-                          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[10px] bg-sky text-sm font-medium text-sky-deep hover:bg-[#dbeafe] disabled:opacity-50"
+                          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-black/10 text-sm font-medium text-ink hover:bg-canvas disabled:opacity-50"
                         >
                           <Sparkles className="h-3.5 w-3.5" />
                           Template
@@ -431,14 +432,14 @@ export function ViralSearchPage() {
                         type="button"
                         disabled={busyId === source.ref.sourceId}
                         onClick={() => void onTranscribe(source)}
-                        className="mt-2 inline-flex h-9 w-full items-center justify-center rounded-[10px] border border-line text-sm font-medium text-ink hover:bg-canvas disabled:opacity-50"
+                        className="mt-2 inline-flex h-9 w-full items-center justify-center rounded-full border border-line text-sm font-medium text-ink hover:bg-canvas disabled:opacity-50"
                       >
                         {busyId === source.ref.sourceId ? "Working…" : "Transcribe captions"}
                       </button>
                       <Link
                         href={source.watchUrl}
                         target="_blank"
-                        className="mt-2 block text-center text-xs font-medium text-muted hover:text-brand"
+                        className="mt-2 block text-center text-xs font-medium text-muted hover:text-ink"
                       >
                         Open on YouTube
                       </Link>
@@ -465,10 +466,6 @@ export function ViralSearchPage() {
           onSave={(input) => void onRecoverSave(input)}
         />
       ) : null}
-
-      <footer className="border-t border-border py-6 text-center text-xs text-muted">
-        © 2024 FindScribe. All rights reserved.
-      </footer>
     </div>
   );
 }

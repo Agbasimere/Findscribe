@@ -1,0 +1,46 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "findscribe",
+  "workers_dev": true,
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "findscribe"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "FINDSCRIBE_KV",
+      "id": "39a2f3177c2a4f499e6bce573b7b7408"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    // Next.js getMiddlewareManifest() uses a dynamic require that Workers reject.
+    // OpenNext still runs src/middleware.ts via its own middleware handler.
+    "NEXT_PRIVATE_MINIMAL_MODE": "1",
+    "NEXT_PUBLIC_APP_NAME": "FindScribe",
+    "NEXT_PUBLIC_APP_URL": "https://findscribe.agbasimere.workers.dev",
+    "NEXT_PUBLIC_FIREBASE_API_KEY": "AIzaSyCShDKafEV5kTJDReXMl1tJXxSoh4abSMA",
+    "NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN": "findscribe-fb238.firebaseapp.com",
+    "NEXT_PUBLIC_FIREBASE_PROJECT_ID": "findscribe-fb238",
+    "NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET": "findscribe-fb238.firebasestorage.app",
+    "NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID": "213616105804",
+    "NEXT_PUBLIC_FIREBASE_APP_ID": "1:213616105804:web:8a0f52a102522bc2c797e9",
+    "FIREBASE_PROJECT_ID": "findscribe-fb238",
+    "STARTER_CREDITS": "15",
+    "GUEST_FREE_ACTIONS": "0",
+    "CREDIT_COST_SEARCH": "1",
+    "CREDIT_COST_TRANSCRIBE": "1",
+    "CREDIT_COST_TEMPLATIZE": "1"
+  }
+}

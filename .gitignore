@@ -48,8 +48,10 @@ Thumbs.db
 *.tsbuildinfo
 next-env.d.ts
 
-# Vercel
-.vercel
+# OpenNext / Cloudflare
+.open-next
+.wrangler
+.dev.vars
 
 # Local auth user store (Phase 3, AUTH_MODE=local)
 .data

@@ -16,7 +16,7 @@ export function ThemeToggle() {
       onClick={() => setTheme(dark ? "light" : "dark")}
       className={cn(
         "relative h-7 w-12 rounded-full transition-colors",
-        dark ? "bg-brand" : "bg-slate-300",
+        dark ? "bg-ink" : "bg-slate-300",
       )}
     >
       <span

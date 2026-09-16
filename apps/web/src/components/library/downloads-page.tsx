@@ -20,28 +20,29 @@ export function DownloadsPage() {
   }, [applyUser]);
 
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-8 lg:px-10 lg:py-10">
-      <h1 className="text-[28px] font-bold tracking-tight text-ink">Downloads</h1>
+    <div className="fs-page">
+      <p className="fs-kicker">Library</p>
+      <h1 className="fs-page-title mt-2">Downloads</h1>
       <p className="mt-1 text-sm text-muted">JSON exports of transcripts, templates, and extracts.</p>
       {loading ? <p className="mt-6 text-sm text-muted">Loading…</p> : null}
       {!loading && items.length === 0 ? (
-        <Card className="mt-6 p-8 text-sm text-muted">
+        <Card className="mt-6 p-6 text-sm text-muted sm:p-8">
           Download a transcript or template to populate this list. Spreadsheet extract lands later.
         </Card>
       ) : (
         <ul className="mt-6 space-y-3">
           {items.map((item) => (
             <li key={item.id}>
-              <Card className="flex items-center justify-between gap-4 p-4">
-                <div>
-                  <p className="text-sm font-semibold text-ink">{item.title}</p>
+              <Card className="flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-ink">{item.title}</p>
                   <p className="text-xs text-muted">
                     {item.kind} · {formatRelativeTime(item.createdAt)}
                   </p>
                 </div>
                 <a
                   href={`/api/exports/${item.id}`}
-                  className="text-sm font-semibold text-brand"
+                  className="break-all text-sm font-medium text-ink underline-offset-4 hover:underline"
                 >
                   {item.filename}
                 </a>

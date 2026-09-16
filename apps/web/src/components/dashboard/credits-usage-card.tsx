@@ -19,27 +19,26 @@ export function CreditsUsageCard() {
   const remainingPct = Math.min(100, Math.round((remaining / included) * 100));
 
   return (
-    <Card className="relative overflow-hidden p-6">
-      <span className="pointer-events-none absolute -right-6 -top-8 h-24 w-24 rounded-full bg-red-100/80 blur-2xl" />
-      <h2 className="text-base font-semibold text-ink">Usage & Credits</h2>
-      <p className="mt-4 text-[22px] font-semibold tracking-tight">
-        <span className="text-brand">{remaining}</span>
-        <span className="text-ink">
-          {" "}
+    <Card className="p-5 sm:p-6">
+      <p className="fs-kicker">Usage</p>
+      <h2 className="mt-2 text-[15px] text-ink">Credits</h2>
+      <p className="mt-4 text-[28px] font-medium tracking-[-0.04em] text-ink">
+        {remaining}
+        <span className="ml-1 text-[15px] font-normal text-muted">
           / {included} {user?.isAnonymous ? "free actions" : "remaining"}
         </span>
       </p>
       <div className="fs-progress mt-4">
         <span style={{ width: `${remainingPct}%` }} />
       </div>
-      <p className="mt-2 text-xs text-muted">
+      <p className="mt-3 text-xs leading-relaxed text-muted">
         {user?.isAnonymous
           ? "Create an account for starter credits. Guest actions do not use the ledger."
           : "Add free test credits on Billing whenever you run low. Stripe is not connected yet."}
       </p>
       <Link
         href={user?.isAnonymous ? "/signup" : "/app/billing"}
-        className="mt-5 flex h-10 w-full items-center justify-center rounded-[10px] border border-line bg-surface text-sm font-medium text-ink hover:bg-canvas"
+        className="mt-5 flex h-10 w-full items-center justify-center rounded-full border border-black/10 bg-white text-sm font-medium text-ink hover:bg-canvas"
       >
         {user?.isAnonymous ? "Create account" : "Add test credits"}
       </Link>

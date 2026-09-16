@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { Check, X } from "lucide-react";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 const plans = [
@@ -11,147 +10,78 @@ const plans = [
     period: "/mo",
     blurb: "Try the core workflow",
     cta: "Get started",
-    ctaStyle: "outline" as const,
-    features: [
-      { label: "15 starter credits", included: true },
-      { label: "Basic export", included: true },
-      { label: "Bulk jobs", included: false },
-    ],
+    featured: false,
+    features: ["15 starter credits", "Chat workspace", "Basic export"],
   },
   {
     name: "Starter",
     price: "$19",
     period: "/mo",
     blurb: "For individual creators",
-    cta: "Get Started",
-    ctaStyle: "sky" as const,
-    features: [
-      { label: "Monthly credits", included: true },
-      { label: "Viral search", included: true },
-      { label: "PDF transcripts", included: true },
-    ],
+    cta: "Get started",
+    featured: false,
+    features: ["Monthly credits", "Viral search", "PDF transcripts"],
   },
   {
     name: "Professional",
     price: "$49",
     period: "/mo",
     blurb: "For teams shipping weekly",
-    cta: "Get Started",
-    ctaStyle: "solid" as const,
-    badge: "Best Value",
-    features: [
-      { label: "Higher credit pool", included: true },
-      { label: "Bulk transcription", included: true },
-      { label: "Priority processing", included: true },
-      { label: "Advanced templates", included: true },
-      { label: "Team workflows", included: true },
-    ],
+    cta: "Get started",
+    featured: true,
+    features: ["Higher credit pool", "Bulk transcription", "Priority processing", "Team workflows"],
   },
   {
     name: "Custom",
-    price: "Let's Talk",
+    price: "Talk",
     period: "",
     blurb: "Volume, seats and SLA",
     cta: "Contact us",
-    ctaStyle: "outline" as const,
-    features: [
-      { label: "Team seats", included: true },
-      { label: "Custom SLA", included: true },
-      { label: "Dedicated support", included: true },
-    ],
+    featured: false,
+    features: ["Team seats", "Custom SLA", "Dedicated support"],
   },
 ];
 
-const DEFAULT_PLAN = "Professional";
-
 export function LandingPricing() {
-  const [pointed, setPointed] = useState<string | null>(null);
-  const active = pointed ?? DEFAULT_PLAN;
-
   return (
-    <div
-      className="grid items-end gap-6 md:grid-cols-2 xl:grid-cols-4"
-      onMouseLeave={() => setPointed(null)}
-    >
-      {plans.map((plan) => {
-        const featured = active === plan.name;
-        return (
-          <article
-            key={plan.name}
-            tabIndex={0}
-            onMouseEnter={() => setPointed(plan.name)}
-            onFocus={() => setPointed(plan.name)}
-            onBlur={(event) => {
-              if (!event.currentTarget.parentElement?.contains(event.relatedTarget as Node)) {
-                setPointed(null);
-              }
-            }}
+    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      {plans.map((plan) => (
+        <article
+          key={plan.name}
+          className={cn(
+            "fs-landing-card flex flex-col rounded-2xl border bg-white p-6",
+            plan.featured ? "border-[#111] shadow-[0_8px_30px_rgb(0_0_0/0.06)]" : "border-black/[0.06]",
+          )}
+        >
+          <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#8a8a8a]">{plan.name}</p>
+          <p className="mt-4 font-display text-[40px] font-medium leading-none tracking-[-0.04em] text-[#111]">
+            {plan.price}
+            {plan.period ? (
+              <span className="ml-1 text-[15px] font-normal tracking-normal text-[#6b6b6b]">{plan.period}</span>
+            ) : null}
+          </p>
+          <p className="mt-3 min-h-10 text-[14px] leading-5 text-[#6b6b6b]">{plan.blurb}</p>
+          <a
+            href="/app"
             className={cn(
-              "fs-plan-card relative flex cursor-pointer flex-col items-stretch gap-2 rounded-2xl bg-white p-8 outline-none",
-              featured
-                ? "z-10 -translate-y-4 rounded-3xl border-2 border-landing-cta shadow-[0_18px_40px_rgba(181,28,0,0.16)] xl:min-h-[492px]"
-                : "border border-[rgba(229,190,182,0.3)] shadow-[0_4px_20px_rgba(15,23,42,0.04)]",
+              "mt-6 inline-flex h-10 items-center justify-center rounded-full text-[13px] font-medium",
+              plan.featured
+                ? "bg-[#111] text-white hover:bg-[#222]"
+                : "border border-black/10 bg-white text-[#111] hover:bg-[#f4f4f2]",
             )}
           >
-            {plan.badge ? (
-              <span
-                className={cn(
-                  "absolute left-1/2 top-0 z-10 -translate-x-1/2 -translate-y-1/2 rounded-full px-4 py-1 text-center text-[12px] font-bold leading-4 tracking-[0.6px] uppercase transition-colors duration-[950ms]",
-                  featured ? "bg-landing-cta text-white" : "bg-landing-blush text-landing-cta",
-                )}
-              >
-                {plan.badge}
-              </span>
-            ) : null}
-            <h3 className="text-center text-2xl font-semibold leading-8">{plan.name}</h3>
-            <p
-              className={cn(
-                "text-center text-[48px] font-bold tracking-[-1.28px] md:text-[64px] md:leading-[72px]",
-                plan.price === "Let's Talk" && "text-[40px] leading-[48px] md:text-[48px] md:leading-[56px]",
-              )}
-            >
-              {plan.price}
-              {plan.period ? (
-                <span className="ml-1 align-bottom text-base font-normal leading-6 tracking-normal text-landing-muted">
-                  {plan.period}
-                </span>
-              ) : null}
-            </p>
-            <p className="py-4 text-center text-[14px] leading-5 text-landing-muted">{plan.blurb}</p>
-            <a
-              href="/app"
-              className={cn(
-                "flex w-full items-center justify-center rounded-lg text-[14px] font-semibold tracking-[0.7px] transition-[background-color,color,box-shadow,height,border-color] duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
-                featured
-                  ? "h-11 bg-landing-cta text-white shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)]"
-                  : plan.ctaStyle === "sky"
-                    ? "h-9 bg-landing-blue text-landing-ink"
-                    : "h-[38px] border border-landing-outline text-landing-ink",
-              )}
-            >
-              {plan.cta}
-            </a>
-            <ul className="flex flex-col gap-3 pt-6">
-              {plan.features.map((feature) => (
-                <li
-                  key={feature.label}
-                  className={cn(
-                    "flex items-center gap-2 text-[14px] leading-5 text-landing-muted",
-                    featured && "font-medium",
-                  )}
-                >
-                  {feature.included ? (
-                    <Check className="h-[7px] w-[10px] shrink-0 stroke-[3] text-landing-cta" />
-                  ) : (
-                    <X className="h-[8px] w-[8px] shrink-0 stroke-[3] text-landing-rose" />
-                  )}
-                  {feature.label}
-                </li>
-              ))}
-            </ul>
-          </article>
-        );
-      })}
+            {plan.cta}
+          </a>
+          <ul className="mt-6 space-y-2.5">
+            {plan.features.map((feature) => (
+              <li key={feature} className="flex items-start gap-2 text-[13px] text-[#444]">
+                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#111]" strokeWidth={1.8} />
+                {feature}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
     </div>
   );
 }

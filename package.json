@@ -14,7 +14,9 @@
     "check": "turbo check",
     "test": "turbo test",
     "typecheck": "turbo check",
-    "clean": "turbo clean && rimraf node_modules"
+    "clean": "turbo clean && rimraf node_modules",
+    "deploy": "pnpm --filter @findscribe/web deploy",
+    "preview": "pnpm --filter @findscribe/web preview"
   },
   "devDependencies": {
     "rimraf": "^6.0.1",
@@ -22,6 +24,9 @@
     "typescript": "^5.9.2"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild", "unrs-resolver"]
+    "onlyBuiltDependencies": ["esbuild", "unrs-resolver"],
+    "overrides": {
+      "sharp": "file:packages/sharp-stub"
+    }
   }
 }

@@ -5,17 +5,20 @@ export function Logo({
   href = "/",
   subtitle,
   compact = false,
+  tone = "brand",
 }: {
   href?: string;
   subtitle?: string;
   compact?: boolean;
+  tone?: "brand" | "inverse";
 }) {
   return (
     <Link href={href} className="block min-w-0">
       <p
         className={cn(
-          "font-serif font-bold tracking-tight text-brand",
-          compact ? "text-[22px] leading-none" : "text-[26px] leading-none",
+          "font-medium tracking-[-0.03em]",
+          tone === "inverse" ? "text-white" : "text-brand",
+          compact ? "text-[17px] leading-none" : "text-[18px] leading-none",
         )}
       >
         FindScribe
@@ -39,7 +42,7 @@ export function Avatar({
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-slate-300 to-slate-400 font-semibold text-white",
+        "inline-flex shrink-0 items-center justify-center rounded-full bg-[#3a3a3a] font-medium text-[#f4f4f4]",
         size === "sm" && "h-8 w-8 text-[11px]",
         size === "md" && "h-9 w-9 text-xs",
       )}

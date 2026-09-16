@@ -1,5 +1,3 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
 import type {
   LibraryActivity,
   LibraryExport,
@@ -7,6 +5,7 @@ import type {
   LibraryTemplate,
   LibraryTranscript,
 } from "@findscribe/shared";
+import { readJsonStore, writeJsonStore } from "@/lib/json-store";
 
 export type LibraryFile = {
   searches: LibrarySearch[];
@@ -16,6 +15,8 @@ export type LibraryFile = {
   exports: LibraryExport[];
   activity: LibraryActivity[];
 };
+
+const STORE_PATH = ".data/library.json";
 
 function emptyLibrary(): LibraryFile {
   return {
@@ -28,32 +29,25 @@ function emptyLibrary(): LibraryFile {
   };
 }
 
-function storePath() {
-  return path.join(process.cwd(), ".data", "library.json");
-}
-
 async function readStore(): Promise<LibraryFile> {
-  try {
-    const raw = await readFile(storePath(), "utf8");
-    return { ...emptyLibrary(), ...(JSON.parse(raw) as Partial<LibraryFile>) };
-  } catch {
-    return emptyLibrary();
-  }
+  return readJsonStore<LibraryFile>(STORE_PATH, emptyLibrary());
 }
 
 async function writeStore(store: LibraryFile) {
-  const dir = path.dirname(storePath());
-  await mkdir(dir, { recursive: true });
-  await writeFile(storePath(), JSON.stringify(store, null, 2), "utf8");
+  await writeJsonStore(STORE_PATH, store);
 }
 
 let queue: Promise<void> = Promise.resolve();
 
-export function withLibraryStore<T>(fn: (store: LibraryFile) => T | Promise<T>): Promise<T> {
+export function withLibraryStore<T>(
+  fn: (store: LibraryFile) => T | Promise<T>,
+  options?: { persist?: boolean },
+): Promise<T> {
+  const persist = options?.persist !== false;
   const run = queue.then(async () => {
     const store = await readStore();
     const result = await fn(store);
-    await writeStore(store);
+    if (persist) await writeStore(store);
     return result;
   });
   queue = run.then(

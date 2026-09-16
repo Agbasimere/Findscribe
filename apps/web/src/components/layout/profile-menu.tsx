@@ -2,16 +2,18 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ChevronDown, LogOut, Settings, UserRound } from "lucide-react";
+import { ChevronDown, CircleHelp, CreditCard, LogOut, Settings } from "lucide-react";
 import { Avatar } from "@/components/brand/logo";
 import { useAuth } from "@/components/auth/auth-provider";
 import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/cn";
 
+function leaveToLanding() {
+  window.location.replace("/");
+}
+
 export function ProfileMenu() {
-  const { user, logout } = useAuth();
-  const router = useRouter();
+  const { user, logout, loading } = useAuth();
   const [open, setOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -36,16 +38,16 @@ export function ProfileMenu() {
     setLoggingOut(true);
     try {
       await logout();
-      setOpen(false);
-      router.push("/");
-      router.refresh();
-    } finally {
+      leaveToLanding();
+    } catch {
       setLoggingOut(false);
     }
   }
 
-  const name = user?.name ?? "Guest";
-  const email = user?.isAnonymous ? "Guest session" : (user?.email ?? "Signed in");
+  const name = loading ? "…" : (user?.name ?? "Account");
+  const plan = (user?.planLabel ?? "Free").replace(/ plan$/i, "");
+  const email = user?.email ?? "";
+  const credits = user?.creditsRemaining;
 
   return (
     <div ref={rootRef} className="relative">
@@ -57,54 +59,68 @@ export function ProfileMenu() {
         aria-controls={menuId}
         onClick={() => setOpen((current) => !current)}
         className={cn(
-          "flex h-9 items-center gap-1 rounded-full border border-line bg-surface pl-0.5 pr-1.5 hover:border-brand/30 hover:bg-canvas",
-          open && "border-brand/30 bg-canvas",
+          "flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left hover:bg-[var(--fs-hover)]",
+          open && "bg-[var(--fs-hover)]",
         )}
       >
-        <Avatar initials={user?.initials ?? "G"} size="sm" />
-        <ChevronDown
-          className={cn("h-3.5 w-3.5 text-muted transition-transform", open && "rotate-180")}
-        />
+        <Avatar initials={user?.initials ?? "·"} size="sm" />
+        <span className="min-w-0 flex-1 truncate text-[13px] text-ink">
+          {name}
+          <span className="text-muted-2"> · {plan}</span>
+        </span>
+        <ChevronDown className={cn("h-3.5 w-3.5 shrink-0 text-muted-2 transition-transform", open && "rotate-180")} />
       </button>
       {open ? (
         <div
           id={menuId}
           role="menu"
-          className="absolute right-0 z-50 mt-2 w-64 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_18px_40px_rgb(15_23_42/0.14)]"
+          className="absolute bottom-[calc(100%+8px)] left-0 z-50 w-[min(18rem,calc(100vw-1.5rem))] overflow-hidden rounded-xl border border-line bg-surface py-1 shadow-[0_16px_48px_rgb(0_0_0/0.45)]"
         >
-          <div className="border-b border-line px-3.5 py-3">
-            <p className="truncate text-sm font-semibold text-ink">{name}</p>
-            <p className="mt-0.5 truncate text-xs text-muted">{email}</p>
-          </div>
-          <div className="p-1.5">
+          {email ? (
+            <p className="truncate px-3.5 py-2 text-[12px] text-muted-2">{email}</p>
+          ) : null}
+          <div className="border-t border-line py-1">
             <Link
               href="/app/settings"
               role="menuitem"
               onClick={() => setOpen(false)}
-              className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm text-ink hover:bg-canvas"
+              className="flex items-center gap-2.5 px-3.5 py-2 text-[13px] text-ink hover:bg-[var(--fs-hover)]"
             >
-              <Settings className="h-4 w-4 text-muted" />
+              <Settings className="h-4 w-4 text-muted-2" strokeWidth={1.6} />
               Settings
             </Link>
-            {user?.isAnonymous ? (
-              <Link
-                href="/signup"
-                role="menuitem"
-                onClick={() => setOpen(false)}
-                className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm text-ink hover:bg-canvas"
-              >
-                <UserRound className="h-4 w-4 text-muted" />
-                Create account
-              </Link>
-            ) : null}
+            <Link
+              href="/app/billing"
+              role="menuitem"
+              onClick={() => setOpen(false)}
+              className="flex items-center justify-between gap-2 px-3.5 py-2 text-[13px] text-ink hover:bg-[var(--fs-hover)]"
+            >
+              <span className="flex items-center gap-2.5">
+                <CreditCard className="h-4 w-4 text-muted-2" strokeWidth={1.6} />
+                Billing
+              </span>
+              {typeof credits === "number" ? (
+                <span className="text-[12px] text-muted-2">{credits} credits</span>
+              ) : null}
+            </Link>
+            <a
+              href="mailto:hello@findscribe.com"
+              role="menuitem"
+              className="flex items-center gap-2.5 px-3.5 py-2 text-[13px] text-ink hover:bg-[var(--fs-hover)]"
+            >
+              <CircleHelp className="h-4 w-4 text-muted-2" strokeWidth={1.6} />
+              Get help
+            </a>
+          </div>
+          <div className="border-t border-line py-1">
             <button
               type="button"
               role="menuitem"
               disabled={loggingOut}
               onClick={() => void onLogout()}
-              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm text-ink hover:bg-canvas disabled:opacity-60"
+              className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-[13px] text-ink hover:bg-[var(--fs-hover)] disabled:opacity-60"
             >
-              {loggingOut ? <Spinner /> : <LogOut className="h-4 w-4 text-muted" />}
+              {loggingOut ? <Spinner /> : <LogOut className="h-4 w-4 text-muted-2" strokeWidth={1.6} />}
               {loggingOut ? "Logging out…" : "Log out"}
             </button>
           </div>

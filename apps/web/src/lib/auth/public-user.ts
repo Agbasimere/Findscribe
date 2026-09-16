@@ -1,7 +1,8 @@
-import { remainingGuestActions, type PublicUser, type SessionUser } from "@findscribe/shared";
+import { emptyCreditAccount, remainingGuestActions, type PublicUser, type SessionUser } from "@findscribe/shared";
 import { parseServerEnv } from "@findscribe/shared/env";
 import { firebaseSignInAnonymously, isFirebaseAuthEnabled } from "@/lib/auth/firebase-rest";
 import { creditCosts, grantStarterIfNeeded } from "@/lib/credits/ledger";
+import { withCreditStore } from "@/lib/credits/store";
 
 export function guestActionLimit(): number {
   return parseServerEnv(process.env).GUEST_FREE_ACTIONS;
@@ -38,7 +39,11 @@ export function toPublicUser(user: SessionUser): PublicUser {
 export async function presentUser(user: SessionUser): Promise<PublicUser> {
   const base = toPublicUser(user);
   if (user.isAnonymous) return base;
-  const account = await grantStarterIfNeeded(user.uid);
+  const existing = await withCreditStore(
+    (store) => store.accounts[user.uid] ?? emptyCreditAccount(user.uid),
+    { persist: false },
+  );
+  const account = existing.lifetimeGranted > 0 ? existing : await grantStarterIfNeeded(user.uid);
   return {
     ...base,
     creditsRemaining: account.availableCredits,

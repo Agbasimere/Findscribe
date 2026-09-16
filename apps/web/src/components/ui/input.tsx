@@ -10,7 +10,7 @@ export function Input({ className, ...props }: InputProps) {
   return (
     <input
       className={cn(
-        "h-11 w-full rounded-[10px] border border-line bg-surface px-3.5 text-sm text-ink outline-none placeholder:text-muted-2 focus:border-brand/40 focus:ring-2 focus:ring-brand/15",
+        "h-11 w-full min-w-0 max-w-full rounded-xl border border-line bg-surface px-3.5 text-sm text-ink outline-none placeholder:text-muted-2 focus:border-ink/25 focus:ring-2 focus:ring-ink/8",
         className,
       )}
       {...props}
@@ -22,7 +22,7 @@ export function PasswordInput({ className, ...props }: Omit<InputProps, "type">)
   const [visible, setVisible] = useState(false);
 
   return (
-    <div className="relative">
+    <div className="relative w-full min-w-0">
       <Input
         {...props}
         type={visible ? "text" : "password"}

@@ -127,31 +127,28 @@ export function TranscriptAnalysis({ id }: { id: string }) {
   });
 
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-8 lg:px-10 lg:py-9">
-      <p className="text-[11px] font-semibold tracking-[0.14em] text-muted">
-        TRANSCRIPTION ANALYSIS <span className="text-muted-2">›</span>{" "}
-        <span className="text-brand">{transcript.sourceKind.replaceAll("_", " ").toUpperCase()}</span>
+    <div className="fs-page">
+      <p className="fs-kicker">
+        Transcription · {transcript.sourceKind.replaceAll("_", " ")}
       </p>
 
-      <div className="mt-3 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        <h1 className="font-serif text-[34px] font-bold leading-tight tracking-tight text-ink md:text-[40px]">
-          “{transcript.title}”
-        </h1>
-        <div className="flex shrink-0 flex-wrap gap-2">
-          <Button variant="outline" className="h-10 rounded-[10px] border-line text-ink" onClick={() => void exportTranscript()}>
+      <div className="mt-2 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+        <h1 className="fs-page-title max-w-3xl break-words">{transcript.title}</h1>
+        <div className="flex w-full shrink-0 flex-wrap gap-2 sm:w-auto">
+          <Button variant="outline" className="h-10 flex-1 sm:flex-none" onClick={() => void exportTranscript()}>
             <Download className="h-4 w-4" />
             Download
           </Button>
           <Button
             variant="outline"
-            className="h-10 rounded-[10px] border-line text-ink"
+            className="h-10 flex-1 sm:flex-none"
             onClick={() => void saveTemplate()}
             loading={pending}
           >
             <Bookmark className="h-4 w-4" />
             Save
           </Button>
-          <Button className="h-10 rounded-[10px]" onClick={() => void saveTemplate()} loading={pending}>
+          <Button className="h-10 w-full sm:w-auto" onClick={() => void saveTemplate()} loading={pending}>
             <Sparkles className="h-4 w-4" />
             Templatize
           </Button>
@@ -160,8 +157,8 @@ export function TranscriptAnalysis({ id }: { id: string }) {
       {error ? <p className="mt-3 text-sm text-brand">{error}</p> : null}
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(280px,0.9fr)_minmax(0,1.2fr)]">
-        <Card className="flex flex-col items-center p-6">
-          <div className="relative w-[220px] rounded-[32px] border-[8px] border-ink bg-ink p-1 shadow-xl">
+        <Card className="flex flex-col items-center overflow-hidden p-4 sm:p-6">
+          <div className="relative w-full max-w-[220px] rounded-[32px] border-[8px] border-ink bg-ink p-1 shadow-xl">
             <div className="overflow-hidden rounded-[22px] bg-gradient-to-b from-slate-700 to-slate-900">
               <div className="flex h-[390px] flex-col items-center justify-center px-4 text-center">
                 {transcript.content?.thumbnailUrl ? (
@@ -183,7 +180,7 @@ export function TranscriptAnalysis({ id }: { id: string }) {
               </div>
             </div>
           </div>
-          <div className="mt-5 flex items-center gap-6 text-sm text-slate-600">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-sm text-slate-600 sm:gap-6">
             <span className="inline-flex items-center gap-1.5">
               <Eye className="h-4 w-4" />
               {transcript.content
@@ -203,7 +200,7 @@ export function TranscriptAnalysis({ id }: { id: string }) {
           <div className="rounded-[16px] bg-gradient-to-r from-sky-100 via-indigo-50 to-rose-50 p-5">
             <div className="mb-2 flex items-center gap-2 text-ink">
               <BrainCircuit className="h-5 w-5 text-indigo-500" />
-              <h2 className="text-[15px] font-semibold">Structural Breakdown</h2>
+              <h2 className="text-[15px] font-medium">Structural Breakdown</h2>
             </div>
             <p className="text-sm leading-relaxed text-slate-600">
               Built from captions and heuristics — not an LLM. {derived.schema.viralTechniques.join(" · ")}.
@@ -232,7 +229,7 @@ export function TranscriptAnalysis({ id }: { id: string }) {
                   aria-expanded={expanded}
                 >
                   <Icon className="h-4 w-4 text-slate-500" />
-                  <span className="flex-1 text-sm font-semibold text-ink">{section.title}</span>
+                  <span className="flex-1 text-sm font-medium text-ink">{section.title}</span>
                   <ChevronDown className={cn("h-4 w-4 text-slate-400 transition", expanded && "rotate-180")} />
                 </button>
                 {expanded ? (
@@ -246,8 +243,8 @@ export function TranscriptAnalysis({ id }: { id: string }) {
 
           <div
             className={cn(
-              "overflow-hidden rounded-[14px] border bg-surface",
-              open === "template" ? "border-brand" : "border-line",
+              "overflow-hidden rounded-2xl border bg-surface",
+              open === "template" ? "border-ink" : "border-black/[0.06]",
             )}
           >
             <button
@@ -256,27 +253,27 @@ export function TranscriptAnalysis({ id }: { id: string }) {
               onClick={() => setOpen(open === "template" ? "" : "template")}
               aria-expanded={open === "template"}
             >
-              <Sparkles className="h-4 w-4 text-brand" />
-              <span className="flex-1 text-sm font-semibold text-brand">Fill-In-The-Blank Template</span>
+              <Sparkles className="h-4 w-4 text-ink" />
+              <span className="flex-1 text-sm font-medium text-ink">Fill-in-the-blank template</span>
               <ChevronDown
-                className={cn("h-4 w-4 text-brand transition", open === "template" && "rotate-180")}
+                className={cn("h-4 w-4 text-muted transition", open === "template" && "rotate-180")}
               />
             </button>
             {open === "template" ? (
-              <div className="border-t border-brand/20 px-5 py-5">
+              <div className="border-t border-black/[0.06] px-4 py-4 sm:px-5 sm:py-5">
                 <p className="text-sm text-muted">
                   Bracketed values were pulled from the transcript. Edit them, then save to your library.
                 </p>
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                   {Object.entries(blanks).map(([key, value]) => (
-                    <label key={key} className="text-xs text-muted">
+                    <label key={key} className="flex min-w-0 flex-col gap-1 text-xs text-muted sm:inline">
                       {key}
                       <input
                         value={value}
                         onChange={(event) =>
                           setBlanks((current) => ({ ...current, [key]: event.target.value }))
                         }
-                        className="ml-2 rounded-md border border-brand/70 px-2 py-1 text-sm text-ink"
+                        className="w-full rounded-lg border border-line px-2 py-1 text-sm text-ink sm:ml-2 sm:w-auto"
                       />
                     </label>
                   ))}
@@ -287,12 +284,12 @@ export function TranscriptAnalysis({ id }: { id: string }) {
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-                <div className="mt-6 flex items-center justify-end gap-4">
+                <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-end sm:gap-4">
                   <button type="button" className="text-sm font-medium text-muted" onClick={() => router.push("/app/transcripts")}>
                     Cancel
                   </button>
-                  <Button variant="navy" className="h-10 rounded-[10px] px-4" loading={pending} onClick={() => void saveTemplate()}>
-                    Save Template to Library
+                  <Button className="h-10 w-full sm:w-auto" loading={pending} onClick={() => void saveTemplate()}>
+                    Save template to library
                   </Button>
                 </div>
               </div>

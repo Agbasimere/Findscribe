@@ -58,13 +58,14 @@ export function TemplatizePage() {
   }
 
   return (
-    <div className="mx-auto max-w-[760px] px-6 py-8 lg:px-10 lg:py-10">
-      <h1 className="text-[30px] font-bold tracking-tight text-ink">Templatize</h1>
-      <p className="mt-2 text-[15px] text-muted">
+    <div className="fs-page fs-page--mid">
+      <p className="fs-kicker">Tools</p>
+      <h1 className="fs-page-title mt-2">Templatize</h1>
+      <p className="mt-2 text-[15px] leading-relaxed text-muted">
         Turn a transcript into a fill-in-the-blank structure. This pass is rule-based (hooks, numbers, questions) so it works without an AI key.
       </p>
 
-      <Card className="mt-6 p-6">
+      <Card className="mt-6 p-4 sm:p-6">
         <FieldLabel>Saved transcript</FieldLabel>
         <SelectBucket
           value={transcriptId}
@@ -82,19 +83,19 @@ export function TemplatizePage() {
         <div className="mt-4">
           <FieldLabel>Or paste a script</FieldLabel>
           <textarea
-            className="min-h-40 w-full rounded-[10px] border border-line px-3.5 py-3 text-sm outline-none focus:border-brand/40 focus:ring-2 focus:ring-brand/15"
+            className="min-h-40 w-full rounded-xl border border-line px-3.5 py-3 text-sm outline-none focus:border-ink/25 focus:ring-2 focus:ring-ink/8"
             value={pastedText}
             onChange={(event) => setPastedText(event.target.value)}
             placeholder="Optional if you picked a transcript."
           />
         </div>
-        <div className="mt-5 flex flex-wrap items-center justify-end gap-3">
-          <p className="text-xs text-muted">
+        <div className="mt-5 flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
+          <p className="text-center text-xs text-muted sm:text-left">
             {user?.isAnonymous
               ? "Uses 1 of your free guest actions."
               : `Uses ${cost} credit${cost === 1 ? "" : "s"}.`}
           </p>
-          <Button className="h-11 rounded-[10px] px-5" loading={pending} onClick={() => void onSubmit()}>
+          <Button className="h-11 w-full px-5 sm:w-auto" loading={pending} onClick={() => void onSubmit()}>
             {pending ? null : <Sparkles className="h-4 w-4" />}
             {pending ? "Building…" : "Build template"}
           </Button>

@@ -1,0 +1,7 @@
+{
+  "name": "sharp",
+  "version": "0.0.0-cloudflare",
+  "private": true,
+  "description": "JS stub so OpenNext can bundle without native sharp binaries.",
+  "main": "index.js"
+}

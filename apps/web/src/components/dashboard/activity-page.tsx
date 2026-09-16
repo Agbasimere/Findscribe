@@ -22,13 +22,13 @@ export function ActivityPage() {
   }, [applyUser]);
 
   return (
-    <div className="mx-auto max-w-[760px] px-6 py-8 lg:px-10 lg:py-10">
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Workspace</p>
-      <h1 className="mt-2 text-[28px] font-bold tracking-tight text-ink">Recent activity</h1>
+    <div className="fs-page fs-page--mid">
+      <p className="fs-kicker">Workspace</p>
+      <h1 className="fs-page-title mt-2">Recent activity</h1>
       <p className="mt-2 text-[15px] text-muted">
         Searches, transcripts, and templates from this account — not just caption history.
       </p>
-      <Card className="mt-8 p-6">
+      <Card className="mt-8 p-4 sm:p-6">
         {loading ? (
           <p className="text-sm text-muted">Loading…</p>
         ) : (
@@ -38,8 +38,8 @@ export function ActivityPage() {
           />
         )}
       </Card>
-      <Link href="/app" className="mt-4 inline-block text-sm font-semibold text-brand">
-        ← Back to home
+      <Link href="/app/home" className="mt-4 inline-block text-sm font-medium text-ink underline-offset-4 hover:underline">
+        ← Back to studio
       </Link>
     </div>
   );

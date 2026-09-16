@@ -1,38 +1,32 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
 import type { CreditAccount, CreditTransaction } from "@findscribe/shared";
+import { readJsonStore, writeJsonStore } from "@/lib/json-store";
 
 type Store = {
   accounts: Record<string, CreditAccount>;
   transactions: CreditTransaction[];
 };
 
-function storePath() {
-  return path.join(process.cwd(), ".data", "credits.json");
-}
+const STORE_PATH = ".data/credits.json";
 
 async function readStore(): Promise<Store> {
-  try {
-    const raw = await readFile(storePath(), "utf8");
-    return JSON.parse(raw) as Store;
-  } catch {
-    return { accounts: {}, transactions: [] };
-  }
+  return readJsonStore<Store>(STORE_PATH, { accounts: {}, transactions: [] });
 }
 
 async function writeStore(store: Store) {
-  const dir = path.dirname(storePath());
-  await mkdir(dir, { recursive: true });
-  await writeFile(storePath(), JSON.stringify(store, null, 2), "utf8");
+  await writeJsonStore(STORE_PATH, store);
 }
 
 let queue: Promise<void> = Promise.resolve();
 
-export function withCreditStore<T>(fn: (store: Store) => T | Promise<T>): Promise<T> {
+export function withCreditStore<T>(
+  fn: (store: Store) => T | Promise<T>,
+  options?: { persist?: boolean },
+): Promise<T> {
+  const persist = options?.persist !== false;
   const run = queue.then(async () => {
     const store = await readStore();
     const result = await fn(store);
-    await writeStore(store);
+    if (persist) await writeStore(store);
     return result;
   });
   queue = run.then(

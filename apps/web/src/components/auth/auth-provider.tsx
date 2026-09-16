@@ -9,7 +9,6 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { usePathname } from "next/navigation";
 import type { PaidActionType, PublicUser } from "@findscribe/shared";
 
 type AuthContextValue = {
@@ -26,7 +25,6 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<PublicUser | null>(null);
   const [loading, setLoading] = useState(true);
-  const pathname = usePathname();
 
   const refresh = useCallback(async () => {
     const response = await fetch("/api/auth/me", { credentials: "include" });
@@ -40,7 +38,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     void refresh().finally(() => setLoading(false));
-  }, [refresh, pathname]);
+  }, [refresh]);
 
   const applyUser = useCallback((next: PublicUser | null) => {
     setUser(next);

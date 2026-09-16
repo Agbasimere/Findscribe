@@ -11,8 +11,8 @@ export function PlaceholderPage({
   children?: ReactNode;
 }) {
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-10 lg:px-10">
-      <h1 className="text-[28px] font-bold tracking-tight text-ink">{title}</h1>
+    <div className="fs-page">
+      <h1 className="fs-page-title">{title}</h1>
       <p className="mt-2 max-w-xl text-[15px] text-muted">{description}</p>
       <Card className="mt-8 p-8">
         <p className="text-sm text-muted">

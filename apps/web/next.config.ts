@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(appDir, "../.."),
   transpilePackages: ["@findscribe/shared"],
   images: {
+    unoptimized: true,
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "images.pexels.com" },
@@ -19,3 +20,6 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+initOpenNextCloudflareForDev();

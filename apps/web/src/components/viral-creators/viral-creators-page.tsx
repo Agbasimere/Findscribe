@@ -106,20 +106,21 @@ export function ViralCreatorsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1180px] px-6 py-8 lg:px-10 lg:py-10">
-      <header className="mb-8">
-        <h1 className="text-[30px] font-bold tracking-tight text-ink">Find Viral Creators</h1>
-        <p className="mt-1.5 text-[15px] text-muted">
+    <div className="fs-page">
+      <header className="mb-6 sm:mb-8">
+        <p className="fs-kicker">Tools</p>
+        <h1 className="fs-page-title mt-2">Find Viral Creators</h1>
+        <p className="mt-2 text-[15px] leading-relaxed text-muted">
           Rank YouTube channels by niche and subscriber count. Other platforms stay gated.
         </p>
       </header>
 
       <section className="mb-8">
-        <h2 className="mb-4 text-base font-semibold text-ink">1. Select Platform</h2>
+        <h2 className="mb-4 text-[15px] font-medium text-ink">1. Select platform</h2>
         <PlatformPicker value={platform} capability="searchCreators" onChange={setPlatform} />
       </section>
 
-      <Card className="mb-10 p-6">
+      <Card className="mb-10 p-4 sm:p-6">
         <FieldLabel>Niche or keywords</FieldLabel>
         <Input
           placeholder="e.g., personal finance, faceless YouTube"
@@ -134,13 +135,13 @@ export function ViralCreatorsPage() {
             onChange={(event) => setMinSubscribers(event.target.value)}
           />
         </div>
-        <div className="mt-5 flex flex-wrap items-center justify-end gap-3">
-          <p className="text-xs text-muted">
+        <div className="mt-5 flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
+          <p className="text-center text-xs text-muted sm:text-left">
             {user?.isAnonymous
               ? "Uses 1 of your free guest actions."
               : `Uses ${searchCost} credit${searchCost === 1 ? "" : "s"}.`}
           </p>
-          <Button className="h-11 rounded-[10px] px-5" loading={pending} onClick={() => void onSearch()}>
+          <Button className="h-11 w-full px-5 sm:w-auto" loading={pending} onClick={() => void onSearch()}>
             {pending ? null : <Search className="h-4 w-4" />}
             {pending ? "Finding…" : "Find Creators"}
           </Button>
@@ -150,7 +151,7 @@ export function ViralCreatorsPage() {
 
       {searched ? (
         <section className="pb-10">
-          <h2 className="mb-5 text-base font-semibold text-ink">Results ({results.length})</h2>
+          <h2 className="mb-5 text-[15px] font-medium text-ink">Results ({results.length})</h2>
           {restored ? (
             <p className="mb-4 text-sm text-muted">
               Showing your saved creator search. Find Creators again will use another credit.
@@ -167,19 +168,19 @@ export function ViralCreatorsPage() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={creator.avatarUrl} alt="" className="h-12 w-12 rounded-full object-cover" />
                     ) : (
-                      <span className="grid h-12 w-12 place-items-center rounded-full bg-slate-200 text-sm font-semibold">
+                      <span className="grid h-12 w-12 place-items-center rounded-full bg-canvas text-sm font-medium">
                         {creator.displayName.slice(0, 1)}
                       </span>
                     )}
                     <div className="min-w-0">
-                      <p className="truncate font-semibold text-ink">{creator.displayName}</p>
-                      <p className="text-sm text-muted">{creator.handle}</p>
+                      <p className="truncate font-medium text-ink">{creator.displayName}</p>
+                      <p className="truncate text-sm text-muted">{creator.handle}</p>
                     </div>
                   </div>
                   <p className="mt-3 line-clamp-3 text-sm text-muted">{creator.description || "No description."}</p>
                   <div className="mt-4 grid grid-cols-3 text-center">
                     <div>
-                      <p className="text-sm font-bold text-ink">
+                      <p className="text-sm font-medium text-ink">
                         {creator.subscriberCount === null
                           ? "Hidden"
                           : formatCompactNumber(creator.subscriberCount)}
@@ -187,13 +188,13 @@ export function ViralCreatorsPage() {
                       <p className="text-[11px] text-muted">Subs</p>
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-ink">
+                      <p className="text-sm font-medium text-ink">
                         {formatCompactNumber(creator.videoCount ?? 0)}
                       </p>
                       <p className="text-[11px] text-muted">Videos</p>
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-ink">
+                      <p className="text-sm font-medium text-ink">
                         {formatCompactNumber(creator.viewCount ?? 0)}
                       </p>
                       <p className="text-[11px] text-muted">Views</p>
@@ -201,7 +202,7 @@ export function ViralCreatorsPage() {
                   </div>
                   <Link
                     href={`/app/viral-searches?channelId=${encodeURIComponent(creator.ref.sourceId)}&q=${encodeURIComponent(keywords)}`}
-                    className="mt-4 inline-flex h-9 w-full items-center justify-center rounded-[10px] bg-sky text-sm font-medium text-sky-deep hover:bg-[#dbeafe]"
+                    className="mt-4 inline-flex h-9 w-full items-center justify-center rounded-full border border-black/10 text-sm font-medium text-ink hover:bg-canvas"
                   >
                     See their videos
                   </Link>
