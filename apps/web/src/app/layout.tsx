@@ -24,10 +24,6 @@ export const metadata: Metadata = {
   },
   description:
     "Find viral content, transcribe it, and turn winning patterns into reusable templates.",
-  icons: {
-    icon: [{ url: "/icon", type: "image/png" }],
-    apple: [{ url: "/apple-icon", type: "image/png" }],
-  },
 };
 
 export default function RootLayout({
