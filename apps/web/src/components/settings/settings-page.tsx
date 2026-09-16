@@ -48,7 +48,15 @@ type SectionId =
   | "general"
   | "developer";
 
-const NAV = [
+type NavItem = {
+  id: SectionId;
+  label: string;
+  icon: typeof Settings2;
+  keywords: string[];
+  soon?: boolean;
+};
+
+const NAV: { label: string; items: NavItem[] }[] = [
   {
     label: "Settings",
     items: [
@@ -287,8 +295,9 @@ export function SettingsPage() {
 
   useEffect(() => {
     const visible = filteredNav.flatMap((group) => group.items);
-    if (visible.length > 0 && !visible.some((item) => item.id === section)) {
-      setSection(visible[0].id);
+    const next = visible[0];
+    if (next && !visible.some((item) => item.id === section)) {
+      setSection(next.id);
     }
   }, [filteredNav, section]);
 
