@@ -10,7 +10,7 @@ labels: engine
 
 ## Gate
 
-<!-- G1 22 Sep | G2 3 Oct | G3 10 Oct | G4 17 Oct 2026 -->
+<!-- G0 18 Sep | G1 19 Sep | G2 20 Sep | G3 21 Sep | G4 22 Sep | G5 23 Sep | G6 24 Sep 2026 -->
 
 ## Problem
 

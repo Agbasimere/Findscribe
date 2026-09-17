@@ -116,4 +116,4 @@ Phase 2 UI must match spacing, type, hierarchy, borders, radii, shadows, button 
 
 ## Current phase boundary
 
-Phases 5–14 (YouTube path) are in production. Instagram/TikTok/Facebook stay capability-gated until the 17 October 2026 engine sprint. Stripe, admin, and LLM/STT keys are still later. See [PRD.md](./PRD.md).
+Phases 5–14 (YouTube path) are in production. Instagram/TikTok/Facebook stay capability-gated until the **24 September 2026** engine week. Stripe, admin, and security harden in the same week on the owner track. See [PRD.md](./PRD.md).

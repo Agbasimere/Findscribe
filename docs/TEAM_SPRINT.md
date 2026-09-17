@@ -1,40 +1,42 @@
-# Team sprint — platform engines
+# Seven-day sprint — engines, payments, admin, security
 
-**Hard deadline for everyone:** Friday **17 October 2026, 18:00 WAT**.  
-Work not on `main` by that timestamp is late. No silent extensions. If a platform’s official API is blocked, the P0 URL path must still ship; search slips only with a written owner exception on the issue.
+**Hard stop:** Thursday **24 September 2026, 18:00 WAT**.  
+Work not on `main` by that timestamp is late. No silent extensions.
 
-**Today:** Wednesday 16 September 2026  
-**Working time:** 5 weeks  
+**Kickoff:** Friday 18 September 2026  
+**Working time:** 7 days including the weekend  
 
-Owner: **Kay (Agbasimere)** — YouTube, Stripe, access, review, merge, deploy.  
-Three contributors — one platform each. Fill GitHub handles when invites go out.
+Owner: **Kay (Agbasimere)** — YouTube, Stripe, admin, security, review, merge, deploy.  
+Three contributors — **one platform each**. Fill GitHub handles when invites go out.
 
-| Seat | Platform | GitHub | Folder |
-|---|---|---|---|
-| Dev A | Instagram | _TBD_ | `apps/web/src/lib/providers/instagram/` |
-| Dev B | TikTok | _TBD_ | `apps/web/src/lib/providers/tiktok/` |
-| Dev C | Facebook | _TBD_ | `apps/web/src/lib/providers/facebook/` |
-| Owner | YouTube + payments + review | @Agbasimere | `apps/web/src/lib/providers/youtube/` + `apps/web/src/lib/credits` + billing |
+| Seat | Platform | GitHub | Folder | Do not touch |
+|---|---|---|---|---|
+| **Dev A** | Instagram | _TBD_ | `apps/web/src/lib/providers/instagram/` | TikTok, Facebook, billing, auth, deploy |
+| **Dev B** | TikTok | _TBD_ | `apps/web/src/lib/providers/tiktok/` | Instagram, Facebook, billing, auth, deploy |
+| **Dev C** | Facebook | _TBD_ | `apps/web/src/lib/providers/facebook/` | Instagram, TikTok, billing, auth, deploy |
+| **Owner** | YouTube + payments + admin + security | @Agbasimere | `youtube/`, `credits/`, `billing/`, `admin/` | — |
 
-Product contract: [PRD.md](./PRD.md). Workflow: [CONTRIBUTING.md](./CONTRIBUTING.md).
+Product contract: [PRD.md](./PRD.md). Workflow: [CONTRIBUTING.md](./CONTRIBUTING.md). Reviewer playbook: [REVIEW_WORKFLOW.md](./REVIEW_WORKFLOW.md).
+
+All times **18:00 WAT** unless noted.
 
 ---
 
 ## Calendar (strict)
 
-All times 18:00 WAT on the Friday unless noted.
+| Gate | Deadline | Engine developers must have **merged to `staging`** | Owner must have **merged to `staging`** |
+|---|---|---|---|
+| **G0 — Kickoff** | **Fri 18 Sep 2026, 18:00** | Invite accepted, clone, `pnpm dev`, issue assigned, first comment on Issue 1 | `main` + `staging` exist, protection on, secrets plan written |
+| **G1 — Spike** | **Sat 19 Sep 2026, 18:00** | Issue 1 + 2 merged: API ADR, env placeholders, skeleton adapter compiling | Meta + TikTok developer apps created; testers added; YouTube quota check |
+| **G2 — P0 content** | **Sun 20 Sep 2026, 18:00** | `resolveSource` + `getContent` on a real public URL (no 501) | Rate-limit sketch on search/transcribe/chat; admin route stub behind env |
+| **G3 — P0 captions** | **Mon 21 Sep 2026, 18:00** | `getCaptions` **or** clean `NO_CAPTIONS` → paste/upload save path; credit rules correct | Stripe **test** Checkout session created (can be CLI); webhook handler compiles |
+| **G4 — P1 search** | **Tue 22 Sep 2026, 18:00** | `searchContent` live **or** documented API-block + capability still off | Stripe webhook credits ledger idempotently in test mode |
+| **G5 — P2 + tests** | **Wed 23 Sep 2026, 18:00** | Creators path if API allows; fixture tests; FEATURE_TEST section | Admin: user lookup + credit grant + audit row; security headers + admin guard |
+| **G6 — Prod** | **Thu 24 Sep 2026, 18:00** | Harden PR merged to `staging` by **12:00 WAT** | Promote `staging` → `main`, production deploy, 15-min demo per platform |
 
-| Gate | Date | Everyone must have **merged** |
-|---|---|---|
-| **G0 — Kickoff** | Wed 16 Sep 2026 | Access, clone, local `pnpm dev`, issue assignment |
-| **G1 — Spike** | Fri 22 Sep 2026 | Spike issue closed: API path ADR in the PR, env placeholders, stub folder compiling |
-| **G2 — P0** | Fri 3 Oct 2026 | `resolveSource` + `getContent` + `getCaptions` (or clean `NO_CAPTIONS` → paste UI) on a real public URL |
-| **G3 — P1** | Fri 10 Oct 2026 | `searchContent` **or** a documented API-block + owner-acked fallback (URL-only) on the issue |
-| **G4 — P2 + harden** | Fri 17 Oct 2026 | Creators path if API allows; tests; FEATURE_TEST; production deploy by owner |
+**Merge freeze:** Thursday 24 Sep **12:00 WAT**. After freeze, only owner-approved P0 blocker fixes.
 
-Miss G1 by more than 48 hours without a comment on the issue and the owner reassigns the platform.
-
-Merge freeze: **Thu 16 Oct 2026, 18:00 WAT**. After freeze, only owner-approved blocker fixes.
+Miss G1 by more than **12 hours** without a comment on the issue and the owner reassigns the platform.
 
 ---
 
@@ -56,96 +58,102 @@ Throw `ProviderError` with `UNSUPPORTED | NEEDS_CREDENTIALS | NOT_FOUND | NO_CAP
 
 Wire in `registry.ts`. Flip flags in `packages/shared/src/providers.ts` **only** for methods you implemented.
 
-Copy YouTube’s file split (`adapter`, `normalize`, `client`, captions). Do not import Innertube helpers into other platforms.
+Copy YouTube’s file split. Do not import Innertube helpers into other platforms.
 
 ---
 
-## Issue backlog (create these on GitHub)
+## Dev A — Instagram (daily tasks)
 
-Use the [platform-engine issue template](../.github/ISSUE_TEMPLATE/platform-engine.md). Labels: `engine`, `instagram` \| `tiktok` \| `facebook`, `p0` \| `p1` \| `p2`.
+Work only under `apps/web/src/lib/providers/instagram/` plus your registry/capability lines.
 
-Replace `<platform>` with `instagram`, `tiktok`, or `facebook`. **Each developer gets the same eight issues for their platform only.**
-
-### Issue 1 — Spike and API decision  
-**Gate G1 · 22 Sep**  
-- [ ] List official APIs and required app review  
-- [ ] State what P0/P1/P2 can ship by 17 Oct without breaking ToS  
-- [ ] PR: `docs` note or `README` in `providers/<platform>/` + empty adapter exporting `unsupported` until real methods land  
-- [ ] `.env.example` placeholders only  
-
-**Acceptance:** Owner can read in one page: “we will use X; viral search is yes/no; URL ingest is yes.”
-
-### Issue 2 — Adapter skeleton + fixtures  
-**Gate G1 · 22 Sep**  
-- [ ] Folder `apps/web/src/lib/providers/<platform>/`  
-- [ ] `adapter.ts` registered in `registry.ts` (still empty capabilities until a method works)  
-- [ ] Fixture JSON + a failing-then-passing normalize test  
-- [ ] `pnpm check` / `pnpm test` green  
-
-### Issue 3 — P0 resolveSource + getContent  
-**Gate G2 · 3 Oct**  
-- [ ] Parse public post URLs for that platform  
-- [ ] Return `NormalizedContent` with thumbnail, title, creator, watch URL  
-- [ ] Invalid URL → `INVALID`; missing post → `NOT_FOUND`  
-- [ ] Manual: paste URL on `/app/transcribe` (or ingest) without 501  
-
-### Issue 4 — P0 captions  
-**Gate G2 · 3 Oct**  
-- [ ] `getCaptions` returns cues **or** `NO_CAPTIONS` (triggers existing paste/upload recovery)  
-- [ ] Success path saves a `LibraryTranscript` with `ref.provider === "<platform>"`  
-- [ ] Credits: success charges transcribe cost; `NO_CAPTIONS` before save does not  
-
-### Issue 5 — P1 searchContent  
-**Gate G3 · 10 Oct**  
-- [ ] Keywords + date range; honor `minViews` / `minLikes` when the API returns counts  
-- [ ] Viral Searches: platform picker live (capability on)  
-- [ ] Charges 1 credit on success only; library search saved  
-- [ ] If official search is impossible: comment **blocked**, keep capability **off**, still pass G2  
-
-### Issue 6 — P2 searchCreators + listCreatorContent  
-**Gate G4 · 17 Oct**  
-- [ ] Creator cards + “see their videos” using `sourceId`  
-- [ ] Skip only with owner note on the issue if the API cannot list a creator’s posts  
-
-### Issue 7 — Tests and FEATURE_TEST  
-**Gate G4 · 17 Oct**  
-- [ ] Fixture tests for normalize + URL parse + error codes  
-- [ ] Section in `docs/FEATURE_TEST.md` with a real public URL the owner can retry  
-- [ ] No live network in `pnpm test`  
-
-### Issue 8 — Production harden  
-**Gate G4 · 17 Oct**  
-- [ ] Rate-limit / quota mapped to `QUOTA`  
-- [ ] Workers-safe `fetch` only  
-- [ ] Env names documented; owner has values in Wrangler  
-- [ ] 375px check on Viral Search / transcript if UI copy changed  
-
----
-
-## Owner issues (Kay)
-
-Not for the three engine developers.
-
-| ID | Work | Done by |
+| When | Issue | Must be done |
 |---|---|---|
-| O1 | Push current product to `main` (or a release branch) **before** inviting contributors so they do not clone the empty initial commit | 17 Sep |
-| O2 | GitHub: branch protection on `main` (PR required, owner merge only); invite the three seats; paste handles into the table above | 17 Sep |
-| O3 | Create the 24 engine issues (8 × 3) from this doc and assign them | 17 Sep |
-| O4 | YouTube: dedicated server API key, caption failure rate, Transcribe All reliability | 3 Oct |
-| O5 | Stripe test Checkout + webhook replacing free test packs on `/app/billing` | 17 Oct |
-| O6 | Developer apps: Meta (IG + FB) and TikTok — create apps, add the three as testers, put secrets in Wrangler | 22 Sep (apps exist); review may run through Oct |
-| O7 | Review SLA: one business day; deploy after each G2/G3/G4 merge batch | ongoing |
-| O8 | Friday demo: 15 min per platform, recorded in the issue | 22 Sep, 3 Oct, 10 Oct, 17 Oct |
+| Fri 18 → Sat 19 18:00 | IG-1 Spike | Official Graph / Content Publishing / Instagram API path written in `providers/instagram/README.md`. State: URL ingest yes/no, hashtag/keyword search yes/no, app review days. `.env.example` placeholders only (`INSTAGRAM_APP_ID`, etc.). |
+| Fri 18 → Sat 19 18:00 | IG-2 Skeleton | Folder + `adapter.ts` registered. Fixture JSON + normalize test. `pnpm check` / `pnpm test` green. Capabilities still `[]`. |
+| Sat 19 → Sun 20 18:00 | IG-3 P0 resolve + content | Parse `instagram.com/p/`, `/reel/`, `/tv/` (document which work). Return `NormalizedContent`. Invalid → `INVALID`. Missing → `NOT_FOUND`. Manual: paste URL in chat or `/app/transcribe` without 501. |
+| Sun 20 → Mon 21 18:00 | IG-4 P0 captions | `getCaptions` **or** `NO_CAPTIONS` into existing paste UI. Saved transcript `ref.provider === "instagram"`. No charge until save. |
+| Mon 21 → Tue 22 18:00 | IG-5 P1 search | Hashtag or keyword search if the official API allows. Else comment **blocked** same day; keep capability off. |
+| Tue 22 → Wed 23 18:00 | IG-6 P2 creators | Business/creator lookup + list media if API allows. Else owner note. |
+| Tue 22 → Wed 23 18:00 | IG-7 Tests | Fixture tests: URL parse, normalize, error codes. No live network in `pnpm test`. `docs/FEATURE_TEST.md` Instagram section with one public URL. |
+| Wed 23 → Thu 24 12:00 | IG-8 Harden | `QUOTA` mapping, Workers-safe `fetch`, env names documented, 375px check if UI copy changed. |
+
+**Instagram likely trap:** keyword viral search often needs app review. **Do not stall P0 waiting for review.** URL + captions/paste is the pass bar.
 
 ---
 
-## Friday demo script (15 minutes)
+## Dev B — TikTok (daily tasks)
 
-1. Show the capability flags.  
+Work only under `apps/web/src/lib/providers/tiktok/`.
+
+| When | Issue | Must be done |
+|---|---|---|
+| Fri 18 → Sat 19 18:00 | TT-1 Spike | TikTok Research API vs Display API vs Content Posting. Write `providers/tiktok/README.md`: what P0/P1 can ship by Thu without ToS breach. Placeholders in `.env.example`. |
+| Fri 18 → Sat 19 18:00 | TT-2 Skeleton | Adapter registered, fixtures, tests green, capabilities `[]`. |
+| Sat 19 → Sun 20 18:00 | TT-3 P0 resolve + content | Parse `tiktok.com/@user/video/<id>` (and short `vm.tiktok.com` if you can resolve without scraping). `NormalizedContent` with thumbnail + watch URL. |
+| Sun 20 → Mon 21 18:00 | TT-4 P0 captions | Official captions if offered; otherwise `NO_CAPTIONS` → paste/upload. Transcript provider `tiktok`. |
+| Mon 21 → Tue 22 18:00 | TT-5 P1 search | Research/query API if credentials exist. Else **blocked** comment + capability off. |
+| Tue 22 → Wed 23 18:00 | TT-6 P2 creators | User lookup + video list if allowed. |
+| Tue 22 → Wed 23 18:00 | TT-7 Tests | Fixtures + FEATURE_TEST TikTok section with one public URL. |
+| Wed 23 → Thu 24 12:00 | TT-8 Harden | Quota, Workers `fetch`, env doc, no committed user dumps. |
+
+**TikTok likely trap:** Research API access is gated. P0 URL metadata + paste captions is still a pass.
+
+---
+
+## Dev C — Facebook (daily tasks)
+
+Work only under `apps/web/src/lib/providers/facebook/`.
+
+| When | Issue | Must be done |
+|---|---|---|
+| Fri 18 → Sat 19 18:00 | FB-1 Spike | Graph API for **public Page videos / Reels** vs personal profiles. `providers/facebook/README.md`: P0 is Page/public video URLs, not private profiles. Placeholders in `.env.example`. |
+| Fri 18 → Sat 19 18:00 | FB-2 Skeleton | Adapter registered, fixtures, tests green, capabilities `[]`. |
+| Sat 19 → Sun 20 18:00 | FB-3 P0 resolve + content | Parse `facebook.com/watch`, `/reel/`, `/videos/` Page URLs you document. `NormalizedContent`. Personal-profile-only URLs → `INVALID` with a clear message. |
+| Sun 20 → Mon 21 18:00 | FB-4 P0 captions | Graph captions if present; else `NO_CAPTIONS` → paste/upload. Provider `facebook`. |
+| Mon 21 → Tue 22 18:00 | FB-5 P1 search | Page video search or documented block. |
+| Tue 22 → Wed 23 18:00 | FB-6 P2 creators | Page-as-creator search + list videos if allowed. |
+| Tue 22 → Wed 23 18:00 | FB-7 Tests | Fixtures + FEATURE_TEST Facebook section with one **public Page** URL. |
+| Wed 23 → Thu 24 12:00 | FB-8 Harden | Quota, Workers `fetch`, env doc. |
+
+**Facebook likely trap:** personal profiles are a dead end. Scope P0 to **public Page / public video** URLs and say so in the README on G1.
+
+---
+
+## Owner — YouTube, payments, admin, security
+
+Not for the three engine developers. Parallel to their gates.
+
+| ID | Deadline | Work |
+|---|---|---|
+| O0 | Fri 18 18:00 | `main` + `staging` pushed; this doc live; invites; branch protection; review SLA starts |
+| O1 | Sat 19 18:00 | Meta app (IG + FB) + TikTok app; add three as testers; Wrangler secret names listed; YouTube Data API quota snapshot |
+| O2 | Sun 20 18:00 | Rate limit on `/api/search/*`, `/api/chat`, transcribe; fail closed |
+| O3 | Mon 21 18:00 | Stripe test Checkout session endpoint; webhook route compiles; billing UI copy for “test mode” |
+| O4 | Tue 22 18:00 | Webhook credits ledger idempotently; no double-grant on retry |
+| O5 | Wed 23 18:00 | `/app/admin`: email search, balance, grant/revoke credits, audit; `ADMIN_EMAILS` guard; security headers |
+| O6 | Thu 24 12:00 | Review SLA caught up; promote `staging` → `main` |
+| O7 | Thu 24 18:00 | Production deploy; 15 min demo per platform; kill switch if an engine is unsafe |
+| O8 | Continuous | First review within **8 hours** of a ready PR (weekend included this week) |
+
+YouTube this week: caption failure rate, quota errors as `QUOTA`, no new product surface unless a bug blocks demos.
+
+---
+
+## GitHub issues to create (24 engine + 8 owner)
+
+Use [platform-engine.md](../.github/ISSUE_TEMPLATE/platform-engine.md). Labels: `engine`, `instagram` \| `tiktok` \| `facebook`, `p0` \| `p1` \| `p2`, `due:<gate>`.
+
+Each developer gets **eight issues for their platform only** (tables above). Owner creates them on kickoff and assigns the seat.
+
+---
+
+## Friday–Thursday demo script (10 minutes per platform)
+
+1. Capability flags in `providers.ts`.  
 2. Paste one public URL → transcript or paste recovery.  
-3. If P1 is on: one keyword search, credit drops by 1, reopen from Activity.  
-4. Show the fixture test command.  
-5. Name one blocker in one sentence.
+3. If P1 is on: one keyword search, credit drops by 1.  
+4. Show `pnpm test` for that adapter.  
+5. One blocker, one sentence.
 
 ---
 
@@ -153,9 +161,11 @@ Not for the three engine developers.
 
 | Situation | Action |
 |---|---|
-| App review pending | Keep P0 URL path; search stays 501; write it on Issue 5 |
-| Need a secret | Comment @ owner; do not DM a key in a screenshot of `.env` on GitHub |
-| Touching shared credit/auth code | Stop. Open a question on the issue. Owner does that change. |
-| Scope fight (“we need STT”) | Out of scope. Use paste recovery. |
+| App review pending | Keep P0 URL path; search stays 501; write it on Issue 5 **the same day** |
+| Need a secret | Comment @ owner on the issue. Never paste a live key. |
+| Touching credits/auth/Stripe | Stop. Owner does that change. |
+| “We need Whisper” | Out of scope. Use paste/SRT recovery. |
+| G2 missed | Owner pairs for the next 8 hours. |
+| G6 missed | Platform stays **Soon** in production. Seat is done for this sprint. |
 
-Late policy: G2 missed → owner pairs for 24 hours. G4 missed → platform stays **Soon** in production and the seat is done for this sprint.
+Late policy is binary: merged to `main` by 24 Sep 18:00 WAT, or it is not in the product.

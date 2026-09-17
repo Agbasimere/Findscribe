@@ -77,9 +77,23 @@ Pick a **talking-head / educational** video. Captions use the Android/iOS player
 - [ ] Repeat the same search after spending the last credit → out-of-credits modal, balance stays at 0.
 - [ ] Settings still shows the live balance.
 
-## 7. What is still later (do not treat as bugs)
+## 7. What is still later (do not treat as bugs until that engine’s G-date)
 
-- Instagram / TikTok / Facebook search
-- Speech-to-text from raw audio/video (needs an STT/AI key)
-- LLM “AI breakdown” (needs OpenAI/Gemini)
-- CSV/XLSX extract, Stripe packs, admin
+- Speech-to-text from raw audio/video when captions are missing (paste/SRT is the recovery path)
+- CSV/XLSX extract
+
+Instagram, TikTok, Facebook, Stripe, and admin are **this week’s** work. Track them in [TEAM_SPRINT.md](./TEAM_SPRINT.md). Add a section here when your P0 URL works.
+
+## 8. Instagram (Dev A)
+
+- [ ] Composer Instagram is selectable (not Soon) only after `resolveSource` is in `PROVIDER_CAPABILITIES`.
+- [ ] Paste a **public** Reel/post URL from `providers/instagram/README.md` → transcript or paste recovery, no 501.
+- [ ] Credits: failure does not charge; successful save charges transcribe cost.
+
+## 9. TikTok (Dev B)
+
+- [ ] Same as §8 for a public `tiktok.com/@…/video/…` URL listed in FEATURE_TEST by Dev B.
+
+## 10. Facebook (Dev C)
+
+- [ ] Same as §8 for a **public Page** video/Reel URL (not a personal profile).

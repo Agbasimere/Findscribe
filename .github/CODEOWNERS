@@ -1,1 +1,7 @@
 * @Agbasimere
+apps/web/src/lib/providers/instagram/** @Agbasimere
+apps/web/src/lib/providers/tiktok/** @Agbasimere
+apps/web/src/lib/providers/facebook/** @Agbasimere
+apps/web/src/lib/billing/** @Agbasimere
+apps/web/wrangler.jsonc @Agbasimere
+docs/** @Agbasimere

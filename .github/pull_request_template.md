@@ -1,3 +1,5 @@
+**Base branch must be `staging`, not `main`.**
+
 ## Summary
 
 - Platform: <!-- instagram | tiktok | facebook | youtube | other -->

@@ -28,11 +28,11 @@ Phased delivery. Finish and gate each phase before starting the next. Do not ski
 | 12 | Extraction & Export | Done — JSON downloads |
 | 13 | Bulk Channel / Account Workflows | Partial — Transcribe All on search results |
 | 14 | Dashboard, Library & Saved Work | Done |
-| 15 | Billing & Subscription Plans | Not started (test packs only; Stripe is the owner track) |
-| 16 | Admin, Security & Observability | Not started |
-| 17 | Pilot, Hardening & Deployment | Partial — Cloudflare Worker + KV live; Instagram/TikTok/Facebook engines still stubbed |
+| 15 | Billing & Subscription Plans | This week (owner) — Stripe test Checkout + webhook |
+| 16 | Admin, Security & Observability | This week (owner) — `/app/admin`, rate limits, headers |
+| 17 | Pilot, Hardening & Deployment | Worker live; IG/TT/FB engines due **24 Sep 2026** |
 
-Onboarding and the 17 October 2026 engine sprint: [PRD.md](./PRD.md), [TEAM_SPRINT.md](./TEAM_SPRINT.md), [CONTRIBUTING.md](./CONTRIBUTING.md).
+Onboarding and the 24 September 2026 engine week: [PRD.md](./PRD.md), [TEAM_SPRINT.md](./TEAM_SPRINT.md), [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Phase 1 — Repository & Architecture Foundation
 

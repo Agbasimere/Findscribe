@@ -15,7 +15,7 @@
     "test": "turbo test",
     "typecheck": "turbo check",
     "clean": "turbo clean && rimraf node_modules",
-    "deploy": "pnpm --filter @findscribe/web deploy",
+    "deploy": "pnpm --filter @findscribe/web run deploy",
     "preview": "pnpm --filter @findscribe/web preview"
   },
   "devDependencies": {

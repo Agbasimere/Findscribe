@@ -1,29 +1,31 @@
-# FindScribe product requirements
+# Lisa product requirements
 
-**Product:** FindScribe  
-**Audience:** incoming platform engineers and the project owner  
+**Product:** Lisa (repo: FindScribe)  
+**Audience:** project owner (reviewer) and three platform engineers  
 **Production:** https://findscribe.agbasimere.workers.dev  
 **Repo:** https://github.com/Agbasimere/Findscribe  
-**Document date:** 16 September 2026  
-**Program ship date:** **Friday 17 October 2026, 18:00 WAT** (hard stop)
+**Document date:** Friday 18 September 2026  
+**Hard stop:** **Thursday 24 September 2026, 18:00 WAT**
 
-Related: [CONTRIBUTING.md](./CONTRIBUTING.md) · [TEAM_SPRINT.md](./TEAM_SPRINT.md) · [ARCHITECTURE.md](./ARCHITECTURE.md)
+This is a **seven-day ship**. Complexity is not a reason to slip. If an official API cannot do keyword search in time, the P0 URL → transcript path still ships. Anything still on **Soon** after 18:00 WAT on 24 Sep is a miss.
+
+Related: [TEAM_SPRINT.md](./TEAM_SPRINT.md) · [CONTRIBUTING.md](./CONTRIBUTING.md) · [REVIEW_WORKFLOW.md](./REVIEW_WORKFLOW.md) · [ARCHITECTURE.md](./ARCHITECTURE.md)
 
 ---
 
 ## 1. Problem
 
-Creators copy what already works, but the work is manual: hunt viral posts, transcribe them, then reverse-engineer the hook and structure. FindScribe is the workspace that does that loop in one product: **find → transcribe → templatize**.
+Creators copy what already works, but the work is manual: hunt viral posts, transcribe them, reverse-engineer the hook. Lisa is the workspace that runs **find → transcribe → templatize** in one product, in chat first.
 
 ## 2. Product thesis
 
 A signed-in creator can:
 
-1. Search a platform for high-performing content or creators (keywords, views, likes, recency).
+1. Tell Lisa a goal, pick a **live** platform, and run a search or paste a URL.
 2. Open a post, pull a transcript (captions first; paste/upload if captions fail).
 3. Turn that transcript into a fill-in-the-blank template and export it.
 
-Credits meter expensive actions. The UI already exists. **YouTube is live.** Instagram, TikTok, and Facebook are UI-gated stubs. That is the gap this hiring sprint closes.
+Credits meter expensive actions. **YouTube is live.** Instagram, TikTok, and Facebook are UI-gated **Soon** stubs. Billing is test packs only. There is no admin console.
 
 ## 3. Users and access
 
@@ -31,177 +33,171 @@ Credits meter expensive actions. The UI already exists. **YouTube is live.** Ins
 |---|---|
 | Public visitor | Landing, login, signup |
 | Signed-in creator | Full `/app` workspace |
-| Guest | **Removed.** Logged-out `/app` redirects to signup |
+| Admin (owner) | Same as creator until `/app/admin` ships this week |
+| Guest | Removed. Logged-out `/app` redirects to login/signup |
 
 New accounts receive **15 starter credits**. Default costs: search 1, transcribe 1, templatize 1. Failed provider calls must not consume credits.
 
-## 4. Scope of this program
-
-### In scope (three platform engineers)
-
-Ship a production-quality **provider engine** for one assigned platform, behind the existing `ProviderAdapter` contract, so Viral Search, Viral Creators, URL ingest, and caption transcription work the same way YouTube does.
-
-### In scope (owner)
-
-YouTube hardening, Stripe billing, secrets/app-review access for Meta/TikTok, PR review, merge, deploy.
-
-### Out of scope until after 17 October
-
-- Speech-to-text from raw audio/video (Whisper / Gemini)
-- LLM “AI breakdown” of transcripts
-- CSV/XLSX extract
-- Admin console, rate-limit dashboard, Sentry/PostHog wiring
-- Native mobile apps
-- Changing the app shell, landing, or credit math unless a platform PR requires a tiny shared-type change
-
-## 5. Functional requirements
-
-### 5.1 Platform picker
-
-Instagram, TikTok, Facebook, and YouTube already render. A platform is **live** only when `PROVIDER_CAPABILITIES` lists the capability and the adapter implements it. Until then the card shows **Soon** and API calls return **501** without charging.
-
-### 5.2 Viral content search
-
-`POST /api/search/viral`
-
-- Inputs: `platform`, `keywords`, `minViews`, `minLikes`, `dateRange`, optional `channelId`, `idempotencyKey`
-- Output: `NormalizedContent[]` (title, counts, thumbnail, watch URL, creator)
-- Persist a library search so Home → Recent Activity can reopen it without charging again
-
-### 5.3 Viral creator search
-
-`POST /api/search/creators`
-
-- Inputs: `platform`, `keywords`, `minSubscribers`, `idempotencyKey`
-- Output: `NormalizedCreator[]`
-- “See their videos” must deep-link into content search with that creator’s `sourceId`
-
-### 5.4 URL ingest
-
-`POST /api/ingest/resolve` and transcribe-by-URL
-
-- Parse a public post/profile URL for the assigned platform
-- Resolve to `{ kind: "content" | "creator", provider, sourceId }`
-- Creator URLs must not pretend to be a single-video transcript
-
-### 5.5 Captions / transcript
-
-`getCaptions(sourceId)` then existing `/api/transcripts`
-
-- Prefer official caption/subtitle APIs
-- If the platform has no captions: throw `ProviderError("NO_CAPTIONS")` so the existing paste/upload recovery UI can run. **Do not charge until a transcript is saved.**
-- Do not invent STT in this sprint
-
-### 5.6 Credits and library
-
-Do not reimplement billing. Call into the existing charged-action helper. Save searches/transcripts through existing library helpers. Normalized records must round-trip through the current Viral Search / Creators / Transcript UI without layout hacks.
-
-## 6. Non-functional requirements
-
-| Rule | Detail |
-|---|---|
-| Official APIs only | Use documented platform APIs / approved partner programs. No credential stuffing, no logged-in session hijack, no ToS-breaking scrapers as the product path. |
-| Normalize at the adapter | UI never sees raw Instagram/TikTok/Facebook JSON. Map to `NormalizedContent` / `NormalizedCreator`. |
-| Secrets server-side | No `NEXT_PUBLIC_` for platform tokens. Add env names to `.env.example` with empty values. |
-| Idempotency | Search/transcribe already take idempotency keys. Keep them. |
-| Fail closed | Quota / auth / 404 → `ProviderError` with the right code. Credits refund / not reserved. |
-| Tests | Fixture-based unit tests in CI. Live API calls are local/manual only. |
-| Mobile | New UI strings/cards must not overflow a 375px viewport. |
-| Windows + Cloudflare | Production is an OpenNext Cloudflare Worker. Avoid Node-only APIs that Workers reject (`fs` except through `json-store`, native addons). |
-
-## 7. Current status (what is already done)
-
-Honest snapshot of the repo as of 16 September 2026. Treat [IMPLEMENTATION.md](./IMPLEMENTATION.md) as historical phasing; this table is source of truth for onboarding.
+## 4. What is already done (do not rebuild)
 
 | Area | Status |
 |---|---|
-| Monorepo (pnpm + Turborepo + Next.js 15 App Router) | Done |
-| Design system, landing, responsive app shell | Done |
-| Firebase email/password auth, HttpOnly JWT `fs_session` | Done |
-| Guest sessions | Removed on purpose |
-| Credit ledger (reserve / consume / refund, idempotency) | Done (KV in prod, `.data/` locally) |
-| Provider adapter **interface** + registry | Done |
+| Monorepo (pnpm + Turborepo + Next.js 15) | Done |
+| Lisa chat-first `/app`, Intent Architecture composer, cream/terracotta + dark theme | Done |
+| Firebase email/password + HttpOnly JWT `fs_session` | Done |
+| Credit ledger (reserve / consume / refund, idempotency) | Done |
+| Provider adapter interface + registry | Done |
 | YouTube search, creators, URL resolve, captions, Transcribe All | Done |
-| Heuristic templatize (no LLM) | Done |
-| JSON export + Downloads library | Done |
-| Dashboard, activity, transcripts, templates libraries | Done |
-| Test credit packs on `/app/billing` (no charge) | Done |
-| Production deploy (Cloudflare Worker + KV) | Done |
-| Instagram / TikTok / Facebook engines | **Not started** (stub adapters, empty capabilities) |
-| Stripe Checkout + webhooks | **Not started** |
-| STT from audio, LLM analysis, CSV extract, admin | **Not started** |
+| Gemini chat/templatize when `GEMINI_API_KEY` is set; heuristic fallback | Done |
+| JSON export + libraries (transcripts, templates, downloads) | Done |
+| Cloudflare Worker + KV production | Done (redeployed from `main`) |
+| Instagram / TikTok / Facebook engines | **Stub adapters, empty capabilities** |
+| Stripe Checkout + webhooks | **Not started** (env names reserved) |
+| Admin console | **Not started** |
+| App-wide rate limits, security headers, admin RBAC, audit log | **Partial / missing** |
 
-YouTube reference implementation (copy this shape, not the Innertube details):
+YouTube reference (copy the **shape**, not Innertube):
 
 ```text
 apps/web/src/lib/providers/youtube/
-  adapter.ts      # ProviderAdapter
-  normalize.ts    # platform JSON → shared types
-  client.ts       # authenticated HTTP
-  captions.ts     # getCaptions
-  key.ts          # env
+  adapter.ts
+  normalize.ts
+  client.ts / innertube.ts
+  captions / key helpers
 ```
 
 Registry: `apps/web/src/lib/providers/registry.ts`  
 Contract: `apps/web/src/lib/providers/types.ts`  
 Capabilities: `packages/shared/src/providers.ts`
 
-## 8. What is yet to be done
+## 5. Seven-day program scope
 
-### Platform engines (assigned to the three incoming developers)
+### In scope — three engine developers (one platform each)
 
-For **each** of Instagram, TikTok, Facebook:
+Ship a production-quality **provider engine** behind `ProviderAdapter` so chat, Viral Search, URL ingest, and caption transcription work the same way YouTube does for that platform.
 
-1. Choose and document the official API path (week-1 spike). If viral *search* is not available without a long app review, ship **URL ingest + captions** first so transcribe still works, then search.
-2. Implement `ProviderAdapter` under `apps/web/src/lib/providers/<platform>/`.
-3. Turn on only the capabilities that actually work.
-4. Register the adapter. Remove the `unsupportedAdapter` stub.
-5. Tests + a section in `docs/FEATURE_TEST.md`.
+| Seat | Platform | Folder | GitHub |
+|---|---|---|---|
+| **Dev A** | Instagram | `apps/web/src/lib/providers/instagram/` | _fill handle_ |
+| **Dev B** | TikTok | `apps/web/src/lib/providers/tiktok/` | _fill handle_ |
+| **Dev C** | Facebook | `apps/web/src/lib/providers/facebook/` | _fill handle_ |
 
-Priority inside each engine:
+### In scope — owner (Kay / @Agbasimere)
 
-| Priority | Capability | Why |
-|---|---|---|
-| P0 | `resolveSource`, `getContent`, `getCaptions` | URL → transcript is the product loop |
-| P1 | `searchContent` | Viral Searches page |
-| P2 | `searchCreators`, `listCreatorContent`, `resolveCreatorId` | Viral Creators + “see their videos” |
-| P3 | Caching, pagination, richer stats | Polish after P0–P2 |
+YouTube hardening, Stripe, admin dashboard, security, Meta/TikTok app credentials, **every PR review**, merge to `staging` then `main`, production deploy.
 
-### Owner track (not the three engine PRs)
+### Out of scope this week (explicit)
 
-- YouTube Data API key / quota, caption reliability
-- Stripe test mode → live Checkout, webhooks, replace free test packs
-- Meta / TikTok developer apps, app review, rotating secrets into Wrangler
-- Review and merge every PR; deploy to Cloudflare
-- After engines land: STT, LLM templatize, CSV extract, admin
+- Native mobile apps
+- Speech-to-text from raw audio/video as the **only** transcript path (paste/SRT recovery is required when captions are missing)
+- CSV/XLSX extract
+- Redesigning the Lisa shell, landing, or credit math unless a tiny shared-type field is missing
+- Scraping, session hijack, or unofficial private APIs as the product path
 
-## 9. Tech stack
+## 6. Functional requirements (all four engines)
+
+A platform is **live** only when `PROVIDER_CAPABILITIES` lists the method **and** the adapter implements it. Until then the composer shows **Soon** and APIs return **501** without charging.
+
+### 6.1 P0 — URL ingest + content + captions (must ship)
+
+- Parse a public post URL → `ResolvedSource`
+- `getContent` → `NormalizedContent` (title, counts if available, thumbnail, watch URL, creator)
+- `getCaptions` → cues **or** `ProviderError("NO_CAPTIONS")` so the existing paste/upload UI runs
+- Invalid URL → `INVALID`; missing post → `NOT_FOUND`
+- Charge transcribe **only** when a transcript is saved
+
+### 6.2 P1 — Viral content search
+
+- `searchContent`: keywords + date range; honor `minViews` / `minLikes` when the API returns counts
+- Persist a library search; charge 1 credit on success only
+- If official search cannot ship by G4, capability stays **off**, P0 still passes, blocker written on the issue the same day
+
+### 6.3 P2 — Creators (ship if the API allows)
+
+- `searchCreators` + `listCreatorContent` / `resolveCreatorId`
+- “See their videos” uses `sourceId`
+- Skip only with a written owner note on the issue
+
+### 6.4 Credits and UI contract
+
+Do not reimplement billing. Use the existing charged-action helper. Normalized records must render on existing result cards without layout hacks. Chat composer: flip `isPlatformLive` by turning capabilities on — do not special-case your platform in random UI files.
+
+## 7. Payments (owner)
+
+Replace free test packs on `/app/billing` with real Stripe.
+
+| Requirement | Detail |
+|---|---|
+| Checkout | Stripe Checkout for credit packs (test mode first, live keys before G6 if test is green) |
+| Webhook | `checkout.session.completed` credits the ledger idempotently |
+| Failure | Failed payment does not add credits; webhook retries must not double-credit |
+| UI | Billing page shows live balance, pack prices, last payment status |
+| Secrets | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` via Wrangler secrets, never git |
+
+## 8. Admin dashboard (owner)
+
+Thin `/app/admin`, owner-only (`ADMIN_EMAILS` or Firebase custom claim).
+
+Minimum by G6:
+
+- User search (email) + credit balance + plan
+- Grant / revoke credits with an audit row
+- Recent failed provider calls (platform, code, count)
+- Platform kill switch (capability override) without a full deploy if possible; otherwise a documented Wrangler var
+- No engine developer should need this page to ship P0–P2
+
+## 9. Security (owner, with engine hygiene)
+
+| Control | Bar by 24 Sep |
+|---|---|
+| Auth | Session cookie HttpOnly, Secure, SameSite; no guest |
+| Admin | Route + API guard; non-admin → 404 not 403 page dump |
+| Secrets | No `NEXT_PUBLIC_` platform tokens; `.env.example` placeholders only |
+| Rate limit | Per-uid + IP on search, transcribe, chat, checkout |
+| Headers | CSP-ish baseline, no open CORS on app APIs |
+| Providers | Official APIs only; map quota → `QUOTA`; never log tokens |
+| Audit | Admin credit grants + login failures sampled |
+| Dependabot | Alerts watched; no known critical in lockfile |
+
+Engine PRs fail review if they log secrets, commit fixtures with PII, or call live APIs from `pnpm test`.
+
+## 10. Tech stack (do not change)
 
 | Layer | Choice |
 |---|---|
-| Language | TypeScript (strict) |
-| App | Next.js 15 App Router in `apps/web` |
-| UI | React 19, Tailwind CSS v4, lucide-react |
-| Monorepo | pnpm workspaces + Turborepo |
-| Shared contracts | `packages/shared` (Zod schemas, domain types) |
-| Auth | Firebase Authentication (email/password) + HttpOnly JWT cookie (`jose`) |
-| Persistence | Cloudflare KV in production via `json-store.ts`; `apps/web/.data/*.json` locally |
-| Hosting | OpenNext Cloudflare Worker (`findscribe.agbasimere.workers.dev`) |
-| YouTube | Data API v3 + player/Innertube fallback |
-| Credits | Server ledger in `apps/web/src/lib/credits` |
-| Billing (planned) | Stripe Checkout + webhooks (env already reserved) |
-| AI (planned) | OpenAI / Gemini keys reserved, unused |
-| Tests | Vitest in `packages/shared` (+ new adapter fixture tests) |
-| Design source | `/design` Figma screens |
+| App | Next.js 15 App Router, `apps/web` |
+| UI | React 19, Tailwind v4 |
+| Shared | `packages/shared` Zod + types |
+| Auth | Firebase email/password + `jose` JWT cookie |
+| Data | Cloudflare KV (`json-store`); local `.data/` |
+| Host | OpenNext Cloudflare Worker |
+| Tests | Vitest fixture tests (no live network in CI) |
 
-**Do not add** a new framework, ORM, or CSS library for a platform engine. A small official SDK is allowed if it runs on Cloudflare Workers. Prefer `fetch`.
+A small official SDK is allowed **only** if it runs on Cloudflare Workers. Prefer `fetch`.
 
-## 10. Success criteria (17 October)
+## 11. Success criteria (24 September 18:00 WAT)
 
-The program is done only if **all three** are true:
+The week is done only if **all** of these are true:
 
-1. On production, a signed-in user can select Instagram, TikTok, **and** Facebook and complete at least the **P0** loop: paste a public URL → save a transcript (captions or the existing paste recovery) without a 501.
-2. If the official API allows keyword discovery, Viral Search returns real `NormalizedContent` cards and charges 1 credit on success only.
-3. `pnpm check`, `pnpm lint`, and `pnpm test` pass on `main`. No secrets in git. Each platform has fixture tests and a FEATURE_TEST section.
+1. Production: Instagram, TikTok, **and** Facebook each complete **P0**: public URL → saved transcript (captions or paste recovery) without 501.
+2. If the official API allows discovery, Viral Search returns real cards and charges 1 credit on success only.
+3. Stripe test Checkout can add credits via webhook without double-grant.
+4. `/app/admin` is usable by the owner only.
+5. `pnpm check`, `pnpm lint`, and `pnpm test` pass on `main`. No secrets in git.
+6. Each platform has fixture tests and a `docs/FEATURE_TEST.md` section with one public URL.
 
-Anything still on **Soon** after 17 October is a missed deadline, not a stretch goal.
+## 12. Branch model (corrected)
+
+Do **not** use `main` + `testing` + `prod`. That creates two sources of truth for production.
+
+| Branch | Role |
+|---|---|
+| `main` | **Production.** Protected. Only the owner merges. `pnpm run deploy` from `apps/web` ships this. |
+| `staging` | **Integration / QA.** All feature PRs target this. Owner merges here first. |
+| `feat/<platform>-<slug>` | Developer work. Short-lived. |
+
+`prod` as a third long-lived branch is redundant with `main`. `testing` is a vague name; `staging` is the industry name.
+
+Flow: **feature → PR → `staging` → owner promote PR `staging` → `main` → deploy.**
+
+Details: [CONTRIBUTING.md](./CONTRIBUTING.md) · [REVIEW_WORKFLOW.md](./REVIEW_WORKFLOW.md)
