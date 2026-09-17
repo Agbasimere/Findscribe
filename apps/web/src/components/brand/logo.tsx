@@ -17,11 +17,11 @@ export function Logo({
       <p
         className={cn(
           "font-medium tracking-[-0.03em]",
-          tone === "inverse" ? "text-white" : "text-brand",
+          tone === "inverse" ? "text-white" : "text-lisa-terracotta",
           compact ? "text-[17px] leading-none" : "text-[18px] leading-none",
         )}
       >
-        FindScribe
+        Lisa
       </p>
       {subtitle ? (
         <p className="mt-1.5 text-[12px] font-medium tracking-wide text-muted">
@@ -42,7 +42,7 @@ export function Avatar({
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-full bg-[#3a3a3a] font-medium text-[#f4f4f4]",
+        "inline-flex shrink-0 items-center justify-center rounded-full bg-lisa-terracotta font-medium text-lisa-paper",
         size === "sm" && "h-8 w-8 text-[11px]",
         size === "md" && "h-9 w-9 text-xs",
       )}

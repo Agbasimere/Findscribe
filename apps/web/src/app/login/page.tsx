@@ -13,7 +13,7 @@ export default async function LoginPage({
   const { next } = await searchParams;
   await redirectIfSignedIn(next);
   return (
-    <AuthScreen title="Welcome back" subtitle="Log in to pick up chats, searches, transcripts, and templates.">
+    <AuthScreen title="Welcome back" subtitle="Log in to pick up chats, searches, transcripts, and templates with Lisa.">
       <LoginForm />
     </AuthScreen>
   );

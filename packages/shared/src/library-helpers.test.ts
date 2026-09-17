@@ -16,7 +16,7 @@ import {
   parseTimedtextTrackList,
   cuesToPlainText,
 } from "./captions";
-import { buildTemplateFromTranscript } from "./templatize";
+import { blanksFromFillInScript, buildTemplateFromTranscript } from "./templatize";
 import { providerSupports, unsupportedProviderMessage } from "./providers";
 
 describe("format helpers", () => {
@@ -98,6 +98,15 @@ describe("templatize heuristics", () => {
     expect(schema.viralTechniques.length).toBeGreaterThan(0);
     expect(schema.fillInBlankScript.includes("[")).toBe(true);
     expect(Object.keys(blanks).length).toBeGreaterThan(0);
+  });
+
+  it("extracts bracketed blanks from a fill-in script", () => {
+    const blanks = blanksFromFillInScript("Hook [personal finance] with [$10k] in [30 days].");
+    expect(blanks).toEqual({
+      blank1: "personal finance",
+      blank2: "$10k",
+      blank3: "30 days",
+    });
   });
 });
 

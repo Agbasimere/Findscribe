@@ -541,7 +541,9 @@ export function SettingsPage() {
                         onClick={() => setPrefs({ theme: item.id as ThemePref })}
                         className={cn(
                           "grid h-8 w-9 place-items-center rounded-md",
-                          prefs.theme === item.id ? "bg-[var(--fs-hover-strong)] text-ink" : "text-muted hover:text-ink",
+                          prefs.theme === item.id
+                            ? "bg-lisa-paper text-lisa-ink shadow-sm"
+                            : "text-muted hover:text-ink",
                         )}
                       >
                         <item.icon className="h-4 w-4" strokeWidth={1.6} />

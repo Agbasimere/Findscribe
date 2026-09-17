@@ -10,6 +10,11 @@ function redirectToLogin(request: NextRequest) {
 }
 
 export async function middleware(request: NextRequest) {
+  const dest = safeNextPath(request.nextUrl.pathname + request.nextUrl.search);
+  if (dest !== request.nextUrl.pathname + request.nextUrl.search) {
+    return NextResponse.redirect(new URL(dest, request.url));
+  }
+
   const token = request.cookies.get(SESSION_COOKIE)?.value;
   if (!token) return redirectToLogin(request);
 

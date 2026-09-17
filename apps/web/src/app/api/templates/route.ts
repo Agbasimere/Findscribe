@@ -1,8 +1,5 @@
-import {
-  buildTemplateFromTranscript,
-  templatizeInputSchema,
-  type LibraryTemplate,
-} from "@findscribe/shared";
+import { templatizeInputSchema, type LibraryTemplate } from "@findscribe/shared";
+import { templatizeTranscript } from "@/lib/ai/templatize";
 import { errorResponse, jsonWithSession, requireSessionUser, runChargedAction } from "@/lib/billing/paid-action";
 import { getTranscript, listTemplates, saveTemplate } from "@/lib/library/queries";
 import { ProviderError } from "@/lib/providers/types";
@@ -51,7 +48,7 @@ export async function POST(request: Request) {
           );
         }
 
-        const { schema, blanks } = buildTemplateFromTranscript({ title, text });
+        const { schema, blanks, engine, engineNote } = await templatizeTranscript({ title, text });
         const record: LibraryTemplate = {
           id: crypto.randomUUID(),
           userId,
@@ -59,6 +56,8 @@ export async function POST(request: Request) {
           name: title,
           schema,
           blanks,
+          engine,
+          engineNote,
           createdAt: new Date().toISOString(),
         };
         return saveTemplate(record);

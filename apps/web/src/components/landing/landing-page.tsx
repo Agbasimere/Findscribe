@@ -1,7 +1,9 @@
 import { ArrowUpRight, ChevronDown, FileText, Search, Sparkles } from "lucide-react";
+import { LandingFeed } from "@/components/landing/landing-feed";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { LandingHeader } from "@/components/landing/landing-header";
 import { LandingHero } from "@/components/landing/landing-hero";
+import { LandingLoopVideo } from "@/components/landing/landing-loop-video";
 import { LandingPricing } from "@/components/landing/landing-pricing";
 
 const steps = [
@@ -10,42 +12,72 @@ const steps = [
     title: "Ask",
     body: "Type what you want in chat — find viral posts, transcribe a URL, or build a template.",
     icon: Search,
+    src: "/landing/vid-beauty.jpg",
+    alt: "Creator filming a talking-head video with a ring light",
   },
   {
     n: "02",
     title: "Transcribe",
     body: "Pull public captions, paste a transcript, or upload a caption file. Keep the pacing intact.",
     icon: FileText,
+    src: "/landing/editing-desk.jpg",
+    alt: "Color-graded editing timeline on dual monitors",
   },
   {
     n: "03",
     title: "Templatize",
     body: "Turn a winning script into a fill-in-the-blank you can reuse on the next video.",
     icon: Sparkles,
+    src: "/landing/hero-creator.jpg",
+    alt: "Creator adjusting a ring light before the next take",
   },
 ];
 
 const stories = [
   {
-    src: "/landing/creator-film.jpg",
-    alt: "Creator filming a talking-head video in a studio",
+    src: "/landing/vid-tech.jpg",
+    alt: "Creator filming a city skyline on a phone",
     kicker: "Find",
     title: "See what’s already winning",
     body: "Search YouTube for posts that prove they work — then extract, transcribe, or templatize.",
   },
   {
-    src: "/landing/creator-desk.jpg",
-    alt: "Creator working on a laptop at a desk",
+    src: "/landing/editing-desk.jpg",
+    alt: "Editor working a color-graded timeline on dual monitors",
     kicker: "Transcribe",
     title: "Capture the exact script",
     body: "Public captions, pasted copy, or an SRT. The workspace keeps the transcript with the source.",
   },
   {
-    src: "/landing/creator-team.jpg",
-    alt: "Team collaborating around laptops",
+    src: "/landing/vid-fitness.jpg",
+    alt: "Fitness creator filming a phone video on a yoga mat",
     kicker: "Templatize",
     title: "Ship the pattern, not the guess",
     body: "Hooks, structure, and techniques become a reusable template your team can run every week.",
+  },
+];
+
+const quotes = [
+  {
+    src: "/landing/av-tunde.jpg",
+    name: "Tunde A.",
+    role: "Tech channel · 340K subs",
+    quote:
+      "I used to spend Sundays studying viral videos by hand. Now the template library does that for me and my editor just fills in the blanks.",
+  },
+  {
+    src: "/landing/av-maya.jpg",
+    name: "Maya O.",
+    role: "Lifestyle creator · TikTok-first",
+    quote:
+      "The transcription is the killer feature. I paste a link, get the exact script with pacing, and templatize it before my coffee gets cold.",
+  },
+  {
+    src: "/landing/av-kelechi.jpg",
+    name: "Kelechi N.",
+    role: "Content lead · 5-person team",
+    quote:
+      "Our whole team runs on the same template library now. Onboarding a new writer takes a day instead of a month.",
   },
 ];
 
@@ -75,13 +107,15 @@ export function LandingPage() {
 
       <main>
         <LandingHero />
+        <LandingFeed />
 
         <section id="product" className="scroll-mt-24 grid lg:grid-cols-2">
-          <div className="fs-landing-media h-[420px] lg:h-auto lg:min-h-[560px]">
-            <img
-              src="/landing/creator-camera.jpg"
-              alt="Video editor working on a timeline"
-              className="h-full w-full object-cover"
+          <div className="fs-landing-media relative h-[420px] lg:h-auto lg:min-h-[560px]">
+            <LandingLoopVideo
+              src="/landing/feed-1.mp4"
+              poster="/landing/vid-beauty.jpg"
+              className="absolute inset-0"
+              objectClassName="object-[50%_30%]"
             />
           </div>
           <div className="flex flex-col justify-center bg-[#111] px-6 py-16 text-white sm:px-12 lg:px-16">
@@ -134,6 +168,9 @@ export function LandingPage() {
               const Icon = step.icon;
               return (
                 <article key={step.n} className="fs-landing-step border-t border-black/10 pt-6">
+                  <div className="mb-5 overflow-hidden rounded-xl">
+                    <img src={step.src} alt={step.alt} className="h-44 w-full object-cover object-top" />
+                  </div>
                   <div className="flex items-center gap-3 text-[#8a8a8a]">
                     <Icon className="h-4 w-4" strokeWidth={1.6} />
                     <span className="text-[12px] font-medium tracking-[0.14em]">{step.n}</span>
@@ -159,10 +196,31 @@ export function LandingPage() {
           </div>
           <div className="fs-landing-media order-1 h-[380px] lg:order-2 lg:h-auto lg:min-h-[480px]">
             <img
-              src="/landing/creator-podcast.jpg"
-              alt="Microphone in a recording studio"
+              src="/landing/vid-food.jpg"
+              alt="Food creator filming a recipe at a kitchen island"
               className="h-full w-full object-cover"
             />
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-[1120px] px-5 py-20 md:px-8 md:py-28">
+          <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#8a8a8a]">Creators on FindScribe</p>
+          <h2 className="mt-3 max-w-[16ch] text-[30px] leading-[1.12] md:text-[40px]">
+            For people who ship every week.
+          </h2>
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {quotes.map((item) => (
+              <article key={item.name} className="fs-landing-card rounded-2xl border border-black/[0.06] bg-[#f4f4f2] p-6">
+                <p className="text-[16px] leading-7 text-[#111]">“{item.quote}”</p>
+                <div className="mt-6 flex items-center gap-3">
+                  <img src={item.src} alt="" className="h-11 w-11 rounded-full object-cover object-top" />
+                  <div>
+                    <p className="text-[14px] font-medium text-[#111]">{item.name}</p>
+                    <p className="text-[12px] text-[#8a8a8a]">{item.role}</p>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 

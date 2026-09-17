@@ -34,7 +34,7 @@ export function LandingChatPreview({ tone = "light" }: { tone?: "light" | "dark"
               "rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition duration-300 hover:-translate-y-0.5",
               dark
                 ? "border-white/20 bg-white/5 text-white hover:bg-white/12"
-                : "border-black/10 bg-white text-[#111] hover:bg-[#f4f4f2]",
+                : "border-lisa-line bg-lisa-paper text-lisa-ink hover:bg-lisa-peach",
             )}
           >
             {prompt.label}

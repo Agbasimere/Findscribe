@@ -9,8 +9,10 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import type { NormalizedContent } from "@findscribe/shared";
 import { titleFromPrompt } from "@/lib/chat/intent";
-import type { ChatMessage, ChatThread } from "@/lib/chat/types";
+import type { ChatAction, ChatMessage, ChatThread } from "@/lib/chat/types";
+import type { ChatIntake } from "@findscribe/shared";
 import { useWorkspacePrefs } from "@/components/theme/app-theme";
 
 function storageKey(userId: string) {
@@ -43,9 +45,12 @@ function writeThreads(userId: string, threads: ChatThread[]) {
 type ChatStore = {
   ready: boolean;
   threads: ChatThread[];
+  replyingId: string | null;
+  setReplyingId: (id: string | null) => void;
   getThread: (id: string | undefined) => ChatThread | null;
-  createThread: (prompt: string, messages: ChatMessage[]) => ChatThread;
+  createThread: (prompt: string, messages: ChatMessage[], intake?: ChatIntake) => ChatThread;
   appendMessages: (id: string, extra: ChatMessage[]) => void;
+  updateThread: (id: string, patch: Partial<Pick<ChatThread, "intake" | "title">>) => void;
   renameThread: (id: string, title: string) => void;
   deleteThread: (id: string) => void;
 };
@@ -55,6 +60,7 @@ const ChatStoreContext = createContext<ChatStore | null>(null);
 function useChatStoreState(userId: string | undefined, loading: boolean, persistToDevice: boolean): ChatStore {
   const [threads, setThreads] = useState<ChatThread[]>([]);
   const [ready, setReady] = useState(false);
+  const [replyingId, setReplyingId] = useState<string | null>(null);
 
   useEffect(() => {
     if (!userId) {
@@ -90,13 +96,14 @@ function useChatStoreState(userId: string | undefined, loading: boolean, persist
   );
 
   const createThread = useCallback(
-    (prompt: string, messages: ChatMessage[]) => {
+    (prompt: string, messages: ChatMessage[], intake?: ChatIntake) => {
       const now = new Date().toISOString();
       const thread: ChatThread = {
         id: newId("chat"),
         title: titleFromPrompt(prompt),
         updatedAt: now,
         messages,
+        intake,
       };
       persist((current) => [thread, ...current.filter((item) => item.id !== thread.id)]);
       return thread;
@@ -112,6 +119,17 @@ function useChatStoreState(userId: string | undefined, loading: boolean, persist
           thread.id === id
             ? { ...thread, updatedAt: now, messages: [...thread.messages, ...extra] }
             : thread,
+        ),
+      );
+    },
+    [persist],
+  );
+
+  const updateThread = useCallback(
+    (id: string, patch: Partial<Pick<ChatThread, "intake" | "title">>) => {
+      persist((current) =>
+        current.map((thread) =>
+          thread.id === id ? { ...thread, ...patch, updatedAt: new Date().toISOString() } : thread,
         ),
       );
     },
@@ -135,9 +153,12 @@ function useChatStoreState(userId: string | undefined, loading: boolean, persist
   return {
     ready,
     threads: sorted,
+    replyingId,
+    setReplyingId,
     getThread,
     createThread,
     appendMessages,
+    updateThread,
     renameThread,
     deleteThread,
   };
@@ -163,12 +184,20 @@ export function useChatStore() {
   return store;
 }
 
-export function createMessage(role: ChatMessage["role"], content: string, action?: ChatMessage["action"]): ChatMessage {
+export function createMessage(
+  role: ChatMessage["role"],
+  content: string,
+  action?: ChatAction,
+  results?: NormalizedContent[],
+  extra?: Pick<ChatMessage, "choices" | "briefForm">,
+): ChatMessage {
   return {
     id: newId("msg"),
     role,
     content,
     createdAt: new Date().toISOString(),
     action,
+    results,
+    ...extra,
   };
 }

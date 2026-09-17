@@ -62,7 +62,8 @@ export function TemplatizePage() {
       <p className="fs-kicker">Tools</p>
       <h1 className="fs-page-title mt-2">Templatize</h1>
       <p className="mt-2 text-[15px] leading-relaxed text-muted">
-        Turn a transcript into a fill-in-the-blank structure. This pass is rule-based (hooks, numbers, questions) so it works without an AI key.
+        Turn a YouTube transcript into a fill-in-the-blank structure. Gemini Flash does the
+        pass when an API key is set; otherwise FindScribe uses the rule-based fallback.
       </p>
 
       <Card className="mt-6 p-4 sm:p-6">

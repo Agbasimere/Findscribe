@@ -15,7 +15,7 @@ export default async function SignupPage({
   return (
     <AuthScreen
       title="Create your account"
-      subtitle="New accounts start with 15 free credits. Ask in chat to search, transcribe, and templatize."
+      subtitle="New accounts start with 15 free credits. Ask Lisa in chat to search, transcribe, and templatize."
     >
       <SignupForm />
     </AuthScreen>

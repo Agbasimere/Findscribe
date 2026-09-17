@@ -1,11 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { BadgeCheck, FileSpreadsheet, Search, Sparkles } from "lucide-react";
+import { Search } from "lucide-react";
 import {
-  contentToCard,
   parseCountInput,
   providerSupports,
   type DateRangePreset,
@@ -21,6 +19,7 @@ import { FieldLabel, Input } from "@/components/ui/input";
 import { SelectBucket } from "@/components/ui/select-bucket";
 import { GuestLimitGate } from "@/components/auth/guest-limit-gate";
 import { CreditLimitGate } from "@/components/auth/credit-limit-gate";
+import { ContentResultGrid } from "@/components/library/content-result-grid";
 import { useAuth } from "@/components/auth/auth-provider";
 import { apiRequest, downloadJsonFile, gateFromStatus } from "@/lib/api";
 
@@ -358,96 +357,7 @@ export function ViralSearchPage() {
               No videos matched those filters. Try a broader keyword, a longer date range, or a lower view floor.
             </p>
           ) : (
-            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {results.map((source) => {
-                const item = contentToCard(source);
-                return (
-                  <Card key={item.id} className="overflow-hidden p-0">
-                    <div className="relative aspect-[16/11] bg-slate-200">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={item.thumbnailUrl} alt="" className="h-full w-full object-cover" />
-                      <span className="absolute bottom-3 right-3 rounded-md bg-black/80 px-1.5 py-0.5 text-[11px] font-medium text-white">
-                        {item.durationLabel}
-                      </span>
-                    </div>
-                    <div className="p-4">
-                      <div className="mb-2 flex items-center gap-2">
-                        {item.creatorAvatarUrl ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={item.creatorAvatarUrl}
-                            alt=""
-                            width={28}
-                            height={28}
-                            className="h-7 w-7 rounded-full object-cover"
-                          />
-                        ) : (
-                          <span className="grid h-7 w-7 place-items-center rounded-full bg-canvas text-[10px] font-medium">
-                            {item.creatorHandle.slice(0, 1)}
-                          </span>
-                        )}
-                        <span className="min-w-0 truncate text-sm font-medium text-ink">{item.creatorHandle}</span>
-                        {item.verified ? (
-                          <BadgeCheck className="h-4 w-4 fill-brand text-white" />
-                        ) : null}
-                      </div>
-                      <p className="line-clamp-2 min-h-10 text-sm font-medium leading-snug text-ink">
-                        {item.title}
-                      </p>
-                      <div className="mt-4 grid grid-cols-3 text-center">
-                        {[
-                          [item.viewsLabel, "Views"],
-                          [item.likesLabel, "Likes"],
-                          [item.commentsLabel, "Cmnts"],
-                        ].map(([value, label]) => (
-                          <div key={label}>
-                            <p className="text-sm font-medium text-ink">{value}</p>
-                            <p className="text-[11px] text-muted">{label}</p>
-                          </div>
-                        ))}
-                      </div>
-                      <div className="mt-4 grid grid-cols-2 gap-2">
-                        <button
-                          type="button"
-                          disabled={busyId === source.ref.sourceId}
-                          onClick={() => {
-                            downloadJsonFile(`${source.ref.sourceId}.json`, source);
-                          }}
-                          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-black/10 text-sm font-medium text-ink hover:bg-canvas disabled:opacity-50"
-                        >
-                          <FileSpreadsheet className="h-3.5 w-3.5" />
-                          Extract
-                        </button>
-                        <button
-                          type="button"
-                          disabled={busyId === source.ref.sourceId}
-                          onClick={() => void onTemplate(source)}
-                          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-black/10 text-sm font-medium text-ink hover:bg-canvas disabled:opacity-50"
-                        >
-                          <Sparkles className="h-3.5 w-3.5" />
-                          Template
-                        </button>
-                      </div>
-                      <button
-                        type="button"
-                        disabled={busyId === source.ref.sourceId}
-                        onClick={() => void onTranscribe(source)}
-                        className="mt-2 inline-flex h-9 w-full items-center justify-center rounded-full border border-line text-sm font-medium text-ink hover:bg-canvas disabled:opacity-50"
-                      >
-                        {busyId === source.ref.sourceId ? "Working…" : "Transcribe captions"}
-                      </button>
-                      <Link
-                        href={source.watchUrl}
-                        target="_blank"
-                        className="mt-2 block text-center text-xs font-medium text-muted hover:text-ink"
-                      >
-                        Open on YouTube
-                      </Link>
-                    </div>
-                  </Card>
-                );
-              })}
-            </div>
+            <ContentResultGrid results={results} className="md:grid-cols-2 xl:grid-cols-3" />
           )}
         </section>
       ) : pending && savedSearchId ? (

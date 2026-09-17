@@ -67,8 +67,18 @@ export function TemplateEditor({ id }: { id: string }) {
 
   return (
     <div className="fs-page fs-page--mid">
-      <p className="fs-kicker">Saved template</p>
+      <p className="fs-kicker">
+        Saved template
+        {template.engine === "gemini"
+          ? " · Gemini"
+          : template.engine === "heuristic"
+            ? " · Rule-based"
+            : ""}
+      </p>
       <h1 className="fs-page-title mt-2 break-words">{template.name}</h1>
+      {template.engineNote ? (
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-brand">{template.engineNote}</p>
+      ) : null}
       <Card className="mt-6 p-4 sm:p-6">
         <FieldLabel>Name</FieldLabel>
         <Input value={name} onChange={(event) => setName(event.target.value)} />

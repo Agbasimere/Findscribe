@@ -23,7 +23,7 @@ export type WorkspacePrefs = {
 };
 
 export const DEFAULT_PREFS: WorkspacePrefs = {
-  theme: "dark",
+  theme: "light",
   chatFont: "sans",
   motion: "system",
   language: "en",
@@ -64,7 +64,7 @@ export function writePrefs(prefs: WorkspacePrefs) {
 
 export function resolveTheme(theme: ThemePref): "light" | "dark" {
   if (theme === "system") {
-    if (typeof window === "undefined") return "dark";
+    if (typeof window === "undefined") return "light";
     return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
   }
   return theme;

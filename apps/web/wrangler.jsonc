@@ -28,7 +28,7 @@
     // Next.js getMiddlewareManifest() uses a dynamic require that Workers reject.
     // OpenNext still runs src/middleware.ts via its own middleware handler.
     "NEXT_PRIVATE_MINIMAL_MODE": "1",
-    "NEXT_PUBLIC_APP_NAME": "FindScribe",
+    "NEXT_PUBLIC_APP_NAME": "Lisa",
     "NEXT_PUBLIC_APP_URL": "https://findscribe.agbasimere.workers.dev",
     "NEXT_PUBLIC_FIREBASE_API_KEY": "AIzaSyCShDKafEV5kTJDReXMl1tJXxSoh4abSMA",
     "NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN": "findscribe-fb238.firebaseapp.com",

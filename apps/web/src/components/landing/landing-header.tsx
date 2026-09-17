@@ -37,16 +37,16 @@ const NAV: NavItem[] = [
         large: true,
         links: [
           { href: "/app", label: "Chat", external: true },
-          { href: "/app/viral-searches", label: "Viral Search" },
-          { href: "/app/transcribe", label: "Transcribe" },
-          { href: "/app/templatize", label: "Templatize" },
+          { href: "/app", label: "Find videos" },
+          { href: "/app", label: "Transcribe" },
+          { href: "/app", label: "Templatize" },
         ],
       },
       {
         title: "Resources",
         links: [
           { href: "#how-it-works", label: "How it works" },
-          { href: "/app/home", label: "Studio" },
+          { href: "/app", label: "Open app" },
           { href: "/app/transcripts", label: "Library" },
           { href: "#pricing", label: "Pricing" },
         ],
@@ -180,28 +180,36 @@ export function LandingHeader() {
   }, [searchOpen]);
 
   const solid = scrolled || open || searchOpen || Boolean(menu);
+  const light = !solid;
 
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 text-white transition-[background,border-color] duration-200",
-        solid ? "border-b border-white/10 bg-black" : "border-b border-transparent bg-transparent",
+        "fixed inset-x-0 top-0 z-50 transition-[background,border-color,color] duration-200",
+        light
+          ? "border-b border-transparent bg-transparent text-lisa-ink"
+          : "border-b border-white/10 bg-black text-white",
       )}
     >
       <div ref={hoverRoot} onMouseEnter={cancelClose} onMouseLeave={scheduleClose}>
         <div className="mx-auto flex h-[68px] w-full max-w-[1400px] items-center justify-between gap-4 px-5 md:px-8">
           <div className="flex min-w-0 items-center gap-7">
-            <Link href="/" aria-label="FindScribe home" className="grid h-9 w-9 shrink-0 place-items-center">
-              <BrandMark className="h-8 w-8" />
+            <Link href="/" aria-label="Lisa home" className="grid h-9 w-9 shrink-0 place-items-center">
+              <BrandMark className="h-8 w-8" title="Lisa" />
             </Link>
-            <nav className="hidden items-center gap-7 text-[14px] font-medium text-white/80 lg:flex">
+            <nav
+              className={cn(
+                "hidden items-center gap-7 text-[14px] font-medium lg:flex",
+                light ? "text-lisa-ink/75" : "text-white/80",
+              )}
+            >
               {NAV.map((item) => {
                 if (!item.columns) {
                   return (
                     <Link
                       key={item.id}
                       href={item.href}
-                      className="transition-colors hover:text-white"
+                      className={cn("transition-colors", light ? "hover:text-lisa-ink" : "hover:text-white")}
                       onMouseEnter={() => {
                         cancelClose();
                         closeMenu();
@@ -215,7 +223,11 @@ export function LandingHeader() {
                   <button
                     key={item.id}
                     type="button"
-                    className={cn("transition-colors hover:text-white", menu === item.id && "text-white")}
+                    className={cn(
+                      "transition-colors",
+                      light ? "hover:text-lisa-ink" : "hover:text-white",
+                      menu === item.id && (light ? "text-lisa-ink" : "text-white"),
+                    )}
                     aria-expanded={menu === item.id}
                     onMouseEnter={() => openMenu(item.id)}
                     onFocus={() => openMenu(item.id)}
@@ -227,7 +239,10 @@ export function LandingHeader() {
               })}
               <button
                 type="button"
-                className="grid h-8 w-8 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white"
+                className={cn(
+                  "grid h-8 w-8 place-items-center rounded-full transition",
+                  light ? "text-lisa-ink/80 hover:bg-lisa-peach hover:text-lisa-ink" : "text-white/80 hover:bg-white/10 hover:text-white",
+                )}
                 aria-label={searchOpen ? "Close search" : "Search"}
                 onClick={toggleSearch}
               >
@@ -240,7 +255,12 @@ export function LandingHeader() {
             <div ref={loginRef} className="relative">
               <button
                 type="button"
-                className="inline-flex h-9 items-center gap-1 rounded-full border border-white/20 px-3.5 text-[13px] font-medium text-white transition hover:bg-white/10"
+                className={cn(
+                  "inline-flex h-9 items-center gap-1 rounded-full border px-3.5 text-[13px] font-medium transition",
+                  light
+                    ? "border-lisa-line text-lisa-ink hover:bg-lisa-peach"
+                    : "border-white/20 text-white hover:bg-white/10",
+                )}
                 aria-expanded={loginOpen}
                 aria-haspopup="menu"
                 onClick={() => setLoginOpen((current) => !current)}
@@ -251,12 +271,20 @@ export function LandingHeader() {
               {loginOpen ? (
                 <div
                   role="menu"
-                  className="absolute right-0 top-[calc(100%+8px)] z-50 min-w-[168px] overflow-hidden rounded-xl border border-white/10 bg-[#111] py-1 shadow-[0_16px_40px_rgb(0_0_0/0.45)]"
+                  className={cn(
+                    "absolute right-0 top-[calc(100%+8px)] z-50 min-w-[168px] overflow-hidden rounded-xl border py-1 shadow-[0_16px_40px_rgb(28_20_16/0.12)]",
+                    light ? "border-lisa-line bg-lisa-paper" : "border-white/10 bg-[#111] shadow-[0_16px_40px_rgb(0_0_0/0.45)]",
+                  )}
                 >
                   <Link
                     href="/login"
                     role="menuitem"
-                    className="block px-3.5 py-2 text-[13px] text-white/85 hover:bg-white/[0.08] hover:text-white"
+                    className={cn(
+                      "block px-3.5 py-2 text-[13px]",
+                      light
+                        ? "text-lisa-ink/85 hover:bg-lisa-peach hover:text-lisa-ink"
+                        : "text-white/85 hover:bg-white/[0.08] hover:text-white",
+                    )}
                     onClick={() => setLoginOpen(false)}
                   >
                     Log in
@@ -264,7 +292,12 @@ export function LandingHeader() {
                   <Link
                     href="/signup"
                     role="menuitem"
-                    className="block px-3.5 py-2 text-[13px] text-white/85 hover:bg-white/[0.08] hover:text-white"
+                    className={cn(
+                      "block px-3.5 py-2 text-[13px]",
+                      light
+                        ? "text-lisa-ink/85 hover:bg-lisa-peach hover:text-lisa-ink"
+                        : "text-white/85 hover:bg-white/[0.08] hover:text-white",
+                    )}
                     onClick={() => setLoginOpen(false)}
                   >
                     Create account
@@ -274,9 +307,14 @@ export function LandingHeader() {
             </div>
             <Link
               href="/app"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-medium text-[#111] transition hover:bg-white/90"
+              className={cn(
+                "inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-medium transition",
+                light
+                  ? "bg-lisa-terracotta text-white hover:bg-lisa-terracotta-dark"
+                  : "bg-white text-[#111] hover:bg-white/90",
+              )}
             >
-              Try FindScribe
+              Try Lisa
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
             </Link>
           </div>
@@ -284,7 +322,10 @@ export function LandingHeader() {
           <div className="flex items-center gap-1 lg:hidden">
             <button
               type="button"
-              className="grid h-9 w-9 place-items-center rounded-full text-white"
+              className={cn(
+                "grid h-9 w-9 place-items-center rounded-full",
+                light ? "text-lisa-ink" : "text-white",
+              )}
               aria-label={searchOpen ? "Close search" : "Search"}
               onClick={toggleSearch}
             >
@@ -292,7 +333,10 @@ export function LandingHeader() {
             </button>
             <button
               type="button"
-              className="grid h-9 w-9 place-items-center rounded-full text-white md:hidden"
+              className={cn(
+                "grid h-9 w-9 place-items-center rounded-full md:hidden",
+                light ? "text-lisa-ink" : "text-white",
+              )}
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => {
                 closeSearch();
@@ -346,7 +390,7 @@ export function LandingHeader() {
             }}
           >
             <label className="flex w-full items-end gap-4 border-b border-white/15 pb-4">
-              <span className="sr-only">Ask FindScribe</span>
+              <span className="sr-only">Ask Lisa</span>
               <input
                 ref={searchRef}
                 value={query}
@@ -380,7 +424,7 @@ export function LandingHeader() {
               className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-white text-sm text-[#111]"
               onClick={() => setOpen(false)}
             >
-              Try FindScribe
+              Try Lisa
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
             </Link>
           </nav>

@@ -23,9 +23,11 @@ export type SearchContentQuery = {
   keywords?: string;
   minViews?: number;
   minLikes?: number;
+  maxLikes?: number;
   dateRange: DateRangePreset;
   channelId?: string;
   maxResults?: number;
+  duration?: "any" | "short" | "medium" | "long";
 };
 
 export type SearchCreatorsQuery = {

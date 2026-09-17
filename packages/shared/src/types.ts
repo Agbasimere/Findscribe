@@ -51,6 +51,8 @@ export type DashboardSummary = {
   savedTemplates: SavedTemplate[];
 };
 
+export type TemplateEngine = "gemini" | "heuristic";
+
 export type TemplateSchema = {
   summary: string;
   visualHook: string;
@@ -102,6 +104,7 @@ export type NormalizedContent = {
   thumbnailUrl: string;
   watchUrl: string;
   creator: NormalizedCreator;
+  language?: string;
 };
 
 export type ResolvedSource =
@@ -141,6 +144,8 @@ export type LibraryTemplate = {
   name: string;
   schema: TemplateSchema;
   blanks: Record<string, string>;
+  engine?: TemplateEngine;
+  engineNote?: string;
   createdAt: string;
 };
 

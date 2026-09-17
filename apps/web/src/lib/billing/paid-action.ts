@@ -3,6 +3,7 @@ import { type PaidActionType, type SessionUser } from "@findscribe/shared";
 import { applySession, readSessionFromCookies } from "@/lib/auth/cookies";
 import { presentUser } from "@/lib/auth/public-user";
 import { CreditError, refundPaidAction, reservePaidAction, settlePaidAction } from "@/lib/credits/ledger";
+import { AiError } from "@/lib/ai/errors";
 import { ProviderError } from "@/lib/providers/types";
 
 export class PaidActionError extends Error {
@@ -76,6 +77,10 @@ export async function errorResponse(error: unknown, session?: SessionUser) {
   }
   if (error instanceof ProviderError) {
     return NextResponse.json({ error: error.message, code: error.code, user }, { status: error.status });
+  }
+  if (error instanceof AiError) {
+    const status = error.code === "QUOTA" ? 429 : error.code === "NEEDS_CREDENTIALS" ? 503 : 502;
+    return NextResponse.json({ error: error.message, code: error.code, user }, { status });
   }
   if (error && typeof error === "object" && "issues" in error && (error as { name?: string }).name === "ZodError") {
     return NextResponse.json({ error: "Invalid request.", code: "INVALID", user }, { status: 400 });

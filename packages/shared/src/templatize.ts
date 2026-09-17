@@ -77,6 +77,18 @@ export function buildTemplateFromTranscript(input: {
   return { schema, blanks };
 }
 
+export function blanksFromFillInScript(script: string): Record<string, string> {
+  const blanks: Record<string, string> = {};
+  let index = 1;
+  for (const match of script.matchAll(/\[([^\]\n]{1,80})\]/g)) {
+    const value = match[1]?.trim();
+    if (!value) continue;
+    blanks[`blank${index}`] = value;
+    index += 1;
+  }
+  return blanks;
+}
+
 export function overlayFromCues(cues: CaptionCue[], fallback: string): string {
   const first = cues.find((cue) => cue.text.trim().length > 0)?.text.trim();
   if (!first) return fallback;

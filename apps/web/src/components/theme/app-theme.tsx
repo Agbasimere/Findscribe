@@ -28,7 +28,9 @@ const PrefsContext = createContext<PrefsContextValue | null>(null);
 
 export function AppThemeProvider({ children }: { children: ReactNode }) {
   const [prefs, setPrefsState] = useState<WorkspacePrefs>(DEFAULT_PREFS);
-  const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">("dark");
+  const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">(
+    DEFAULT_PREFS.theme === "light" || DEFAULT_PREFS.theme === "dark" ? DEFAULT_PREFS.theme : "light",
+  );
   const [motion, setMotion] = useState<"system" | "reduced">("system");
 
   useEffect(() => {
@@ -64,6 +66,8 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
       }
       return next;
     });
+    if (patch.theme) setResolvedTheme(resolveTheme(patch.theme));
+    if (patch.motion) setMotion(resolveMotion(patch.motion));
   }, []);
 
   const value = useMemo(
@@ -78,6 +82,7 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
         data-theme={resolvedTheme}
         data-font={prefs.chatFont}
         data-motion={motion}
+        suppressHydrationWarning
       >
         {children}
       </div>

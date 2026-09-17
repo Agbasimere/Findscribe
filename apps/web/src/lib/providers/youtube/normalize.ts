@@ -36,6 +36,8 @@ export type YtVideoItem = {
     channelTitle?: string;
     publishedAt?: string;
     thumbnails?: YtThumbnails;
+    defaultLanguage?: string;
+    defaultAudioLanguage?: string;
   };
   statistics?: {
     viewCount?: string;
@@ -116,5 +118,6 @@ export function toContent(video: YtVideoItem, creator: NormalizedCreator): Norma
     thumbnailUrl: pickThumbnail(video.snippet?.thumbnails, `https://i.ytimg.com/vi/${id}/hqdefault.jpg`),
     watchUrl: youtubeWatchUrl(id),
     creator,
+    language: video.snippet?.defaultAudioLanguage || video.snippet?.defaultLanguage,
   };
 }

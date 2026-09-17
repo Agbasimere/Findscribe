@@ -6,7 +6,7 @@ describe("env schema", () => {
     const env = parsePublicEnv({
       NEXT_PUBLIC_APP_URL: "http://localhost:3000",
     });
-    expect(env.NEXT_PUBLIC_APP_NAME).toBe("FindScribe");
+    expect(env.NEXT_PUBLIC_APP_NAME).toBe("Lisa");
     expect(env.NEXT_PUBLIC_FIREBASE_API_KEY).toBeUndefined();
   });
 
@@ -14,10 +14,14 @@ describe("env schema", () => {
     const env = parseServerEnv({
       NEXT_PUBLIC_APP_URL: "http://localhost:3000",
       OPENAI_API_KEY: "",
+      GEMINI_API_KEY: "",
+      GEMINI_MODEL: "",
       STRIPE_SECRET_KEY: "",
       YOUTUBE_API_KEY: "",
     });
     expect(env.OPENAI_API_KEY).toBeUndefined();
+    expect(env.GEMINI_API_KEY).toBeUndefined();
+    expect(env.GEMINI_MODEL).toBeUndefined();
     expect(env.STRIPE_SECRET_KEY).toBeUndefined();
     expect(env.YOUTUBE_API_KEY).toBeUndefined();
   });

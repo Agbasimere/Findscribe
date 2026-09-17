@@ -1,8 +1,18 @@
+import type { NormalizedContent, Platform } from "@findscribe/shared";
+import type { ChatIntake, ChatService, VideoDurationFilter } from "@findscribe/shared";
+
 export type ChatRole = "user" | "assistant";
 
 export type ChatAction = {
   label: string;
   href: string;
+};
+
+export type ChatChoice = {
+  id: string;
+  label: string;
+  disabled?: boolean;
+  hint?: string;
 };
 
 export type ChatMessage = {
@@ -11,6 +21,9 @@ export type ChatMessage = {
   content: string;
   createdAt: string;
   action?: ChatAction;
+  results?: NormalizedContent[];
+  choices?: ChatChoice[];
+  briefForm?: boolean;
 };
 
 export type ChatThread = {
@@ -18,23 +31,14 @@ export type ChatThread = {
   title: string;
   updatedAt: string;
   messages: ChatMessage[];
+  intake?: ChatIntake;
 };
 
+export { type ChatIntake, type ChatService, type VideoDurationFilter };
+export type { Platform };
+
 export const STARTER_PROMPTS = [
-  {
-    label: "Find viral posts",
-    text: "Find viral YouTube videos about personal finance from the past month",
-  },
-  {
-    label: "Find creators",
-    text: "Find YouTube creators in the faceless SaaS niche with at least 100k subscribers",
-  },
-  {
-    label: "Transcribe a video",
-    text: "Transcribe a YouTube video from a URL",
-  },
-  {
-    label: "Build a template",
-    text: "Turn a transcript into a fill-in-the-blank template",
-  },
+  { label: "Find viral videos", text: "Find" },
+  { label: "Transcribe captions", text: "Transcribe" },
+  { label: "Build a template", text: "Template" },
 ] as const;

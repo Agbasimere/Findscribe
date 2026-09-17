@@ -1,5 +1,7 @@
 import {
+  isLatinSearchQuery,
   parseYoutubeUrl,
+  pickYoutubeSearchResults,
   publishedAfterIso,
   PROVIDER_CAPABILITIES,
 } from "@findscribe/shared";
@@ -91,7 +93,10 @@ async function hydrateVideos(ids: string[], query: SearchContentQuery) {
       return toContent(video, creator);
     })
     .filter((item) => (query.minViews ? item.viewCount >= query.minViews : true))
-    .filter((item) => (query.minLikes ? item.likeCount >= query.minLikes : true));
+    .filter((item) => (query.minLikes ? item.likeCount >= query.minLikes : true))
+    .filter((item) =>
+      query.maxLikes && item.likeCount > 0 ? item.likeCount <= query.maxLikes : true,
+    );
 }
 
 export const youtubeAdapter: ProviderAdapter = {
@@ -102,21 +107,32 @@ export const youtubeAdapter: ProviderAdapter = {
     return withDataApiFallback(
       async () => {
         const q = query.keywords?.trim() || "viral";
+        const limit = query.maxResults ?? 12;
+        const latinQuery = isLatinSearchQuery(q);
         const data = await youtubeGet<ListResponse<YtSearchItem>>("search", {
           part: "snippet",
           type: "video",
           q,
-          order: "viewCount",
+          order: query.channelId ? "date" : "relevance",
           publishedAfter: publishedAfterIso(query.dateRange),
-          maxResults: String(Math.min(query.maxResults ?? 12, 25)),
+          maxResults: String(Math.min(Math.max(limit * 2, 18), 25)),
           channelId: query.channelId,
-          safeSearch: "none",
-          relevanceLanguage: "en",
+          safeSearch: "moderate",
+          relevanceLanguage: latinQuery ? "en" : undefined,
+          videoEmbeddable: "true",
+          videoDuration:
+            query.duration && query.duration !== "any" ? query.duration : undefined,
         });
         const ids = (data.items ?? [])
           .map((item) => item.id?.videoId)
           .filter((id): id is string => Boolean(id));
-        return hydrateVideos(ids, query);
+        const hydrated = await hydrateVideos(ids, query);
+        if (query.channelId) return hydrated.slice(0, limit);
+        return pickYoutubeSearchResults(hydrated, {
+          keywords: q,
+          limit,
+          preferEnglish: latinQuery,
+        });
       },
       () => innertubeSearchContent(query),
     );

@@ -17,7 +17,7 @@ const optionalString = z.preprocess(emptyToUndefined, z.string().min(1).optional
 
 export const publicEnvSchema = z.object({
   NEXT_PUBLIC_APP_URL: z.string().url().default("http://localhost:3000"),
-  NEXT_PUBLIC_APP_NAME: z.string().min(1).default("FindScribe"),
+  NEXT_PUBLIC_APP_NAME: z.string().min(1).default("Lisa"),
   NEXT_PUBLIC_FIREBASE_API_KEY: optionalString,
   NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: optionalString,
   NEXT_PUBLIC_FIREBASE_PROJECT_ID: optionalString,
@@ -36,6 +36,7 @@ export const serverEnvSchema = publicEnvSchema.extend({
   STRIPE_WEBHOOK_SECRET: optionalString,
   OPENAI_API_KEY: optionalString,
   GEMINI_API_KEY: optionalString,
+  GEMINI_MODEL: optionalString,
   YOUTUBE_API_KEY: optionalString,
   SENTRY_DSN: optionalUrl,
   POSTHOG_KEY: optionalString,

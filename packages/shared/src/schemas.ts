@@ -14,11 +14,30 @@ export const dateRangeSchema = z.enum([
   "past_year",
 ]);
 
+export const videoDurationSchema = z.enum(["any", "short", "medium", "long"]);
+
+export const chatServiceSchema = z.enum(["find", "transcribe", "template"]);
+
+export const chatBriefSchema = z.object({
+  service: chatServiceSchema,
+  platform: platformSchema,
+  niches: z.string().trim().max(200).optional(),
+  titles: z.string().trim().max(200).optional(),
+  minViews: z.number().int().nonnegative().optional(),
+  minLikes: z.number().int().nonnegative().optional(),
+  maxLikes: z.number().int().nonnegative().optional(),
+  maxResults: z.number().int().min(1).max(25).optional(),
+  dateRange: dateRangeSchema.optional(),
+  duration: videoDurationSchema.optional(),
+  url: z.string().trim().min(4).max(500).optional(),
+});
+
 export const searchViralContentInputSchema = z.object({
   platform: platformSchema,
   keywords: z.string().trim().max(200).optional(),
   minViews: z.number().int().nonnegative().optional(),
   minLikes: z.number().int().nonnegative().optional(),
+  maxLikes: z.number().int().nonnegative().optional(),
   dateRange: dateRangeSchema,
   channelId: z.string().trim().min(1).max(64).optional(),
   idempotencyKey: z.string().uuid(),
@@ -95,6 +114,21 @@ export const purchaseCreditPackInputSchema = z.object({
   idempotencyKey: z.string().uuid(),
 });
 
+export const chatInputSchema = z.object({
+  message: z.string().trim().min(1).max(8_000),
+  history: z
+    .array(
+      z.object({
+        role: z.enum(["user", "assistant"]),
+        content: z.string().trim().min(1).max(8_000),
+      }),
+    )
+    .max(16)
+    .optional(),
+  brief: chatBriefSchema.optional(),
+  runSearch: z.boolean().optional(),
+});
+
 export type SearchViralContentInput = z.infer<typeof searchViralContentInputSchema>;
 export type SearchViralCreatorsInput = z.infer<typeof searchViralCreatorsInputSchema>;
 export type ResolveSourceInput = z.infer<typeof resolveSourceInputSchema>;
@@ -103,3 +137,5 @@ export type TemplatizeInput = z.infer<typeof templatizeInputSchema>;
 export type SaveTemplateInput = z.infer<typeof saveTemplateInputSchema>;
 export type ExportInput = z.infer<typeof exportInputSchema>;
 export type PurchaseCreditPackInput = z.infer<typeof purchaseCreditPackInputSchema>;
+export type ChatInput = z.infer<typeof chatInputSchema>;
+export type ChatBrief = z.infer<typeof chatBriefSchema>;

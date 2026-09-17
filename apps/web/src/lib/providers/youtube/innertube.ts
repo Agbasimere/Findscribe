@@ -1,6 +1,8 @@
 import {
+  isLatinSearchQuery,
   parseCountInput,
   parseEngagementLabel,
+  pickYoutubeSearchResults,
   publishedAfterIso,
   youtubeChannelUrl,
   youtubeWatchUrl,
@@ -469,19 +471,24 @@ function afterToken(preset: DateRangePreset) {
   return publishedAfterIso(preset).slice(0, 10);
 }
 
-function applyLikeFloor(items: NormalizedContent[], minLikes?: number) {
-  if (!minLikes) return items;
-  return items.filter((item) => item.likeCount <= 0 || item.likeCount >= minLikes);
+function applyLikeFloor(items: NormalizedContent[], minLikes?: number, maxLikes?: number) {
+  return items.filter((item) => {
+    if (minLikes && item.likeCount > 0 && item.likeCount < minLikes) return false;
+    if (maxLikes && item.likeCount > 0 && item.likeCount > maxLikes) return false;
+    return true;
+  });
 }
 
 export async function innertubeSearchContent(query: SearchContentQuery): Promise<NormalizedContent[]> {
   const keywords = query.keywords?.trim() || "viral";
   const after = afterToken(query.dateRange);
   const channelBit = query.channelId ? ` channel:${query.channelId}` : "";
+  const limit = query.maxResults ?? 12;
+  const poolSize = Math.min(Math.max(limit * 2, 18), 25);
   const attempts: Array<Record<string, unknown>> = [
-    { query: `${keywords}${channelBit} after:${after}`, params: "CAMSAhAB" },
     { query: `${keywords}${channelBit} after:${after}` },
     { query: `${keywords}${channelBit}` },
+    { query: `${keywords}${channelBit} after:${after}`, params: "CAMSAhAB" },
   ];
 
   const seen = new Set<string>();
@@ -495,9 +502,9 @@ export async function innertubeSearchContent(query: SearchContentQuery): Promise
       seen.add(item.ref.sourceId);
       if (query.minViews && item.viewCount > 0 && item.viewCount < query.minViews) continue;
       results.push(item);
-      if (results.length >= (query.maxResults ?? 12)) break;
+      if (results.length >= poolSize) break;
     }
-    if (results.length > 0) break;
+    if (results.length >= poolSize) break;
   }
   if (results.length === 0) {
     throw new ProviderError(
@@ -506,7 +513,13 @@ export async function innertubeSearchContent(query: SearchContentQuery): Promise
       404,
     );
   }
-  return applyLikeFloor(await enrichContent(results), query.minLikes);
+  const hydrated = applyLikeFloor(await enrichContent(results), query.minLikes, query.maxLikes);
+  if (query.channelId) return hydrated.slice(0, limit);
+  return pickYoutubeSearchResults(hydrated, {
+    keywords,
+    limit,
+    preferEnglish: isLatinSearchQuery(keywords),
+  });
 }
 
 export async function innertubeSearchCreators(query: SearchCreatorsQuery): Promise<NormalizedCreator[]> {

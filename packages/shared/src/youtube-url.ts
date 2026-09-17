@@ -72,6 +72,11 @@ export function youtubeWatchUrl(videoId: string) {
   return `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
 }
 
+export function youtubeEmbedUrl(videoId: string) {
+  const id = encodeURIComponent(videoId);
+  return `https://www.youtube-nocookie.com/embed/${id}?autoplay=0&mute=1&rel=0`;
+}
+
 export function youtubeChannelUrl(sourceId: string) {
   if (sourceId.startsWith("UC")) return `https://www.youtube.com/channel/${sourceId}`;
   if (sourceId.startsWith("@")) return `https://www.youtube.com/${sourceId}`;
