@@ -42,6 +42,9 @@ export const serverEnvSchema = publicEnvSchema.extend({
   FACEBOOK_APP_SECRET: optionalString,
   FACEBOOK_CLIENT_TOKEN: optionalString,
   FACEBOOK_ACCESS_TOKEN: optionalString,
+  TIKTOK_CLIENT_KEY: optionalString,
+  TIKTOK_CLIENT_SECRET: optionalString,
+  TIKTOK_ACCESS_TOKEN: optionalString,
   SENTRY_DSN: optionalUrl,
   POSTHOG_KEY: optionalString,
   POSTHOG_HOST: optionalUrl,
@@ -97,5 +100,8 @@ export const SERVER_ONLY_ENV_KEYS = [
   "FACEBOOK_APP_SECRET",
   "FACEBOOK_CLIENT_TOKEN",
   "FACEBOOK_ACCESS_TOKEN",
+  "TIKTOK_CLIENT_KEY",
+  "TIKTOK_CLIENT_SECRET",
+  "TIKTOK_ACCESS_TOKEN",
   "SESSION_SECRET",
 ] as const;
