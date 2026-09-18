@@ -38,6 +38,9 @@ export const serverEnvSchema = publicEnvSchema.extend({
   GEMINI_API_KEY: optionalString,
   GEMINI_MODEL: optionalString,
   YOUTUBE_API_KEY: optionalString,
+  TIKTOK_CLIENT_KEY: optionalString,
+  TIKTOK_CLIENT_SECRET: optionalString,
+  TIKTOK_ACCESS_TOKEN: optionalString,
   SENTRY_DSN: optionalUrl,
   POSTHOG_KEY: optionalString,
   POSTHOG_HOST: optionalUrl,
@@ -89,5 +92,8 @@ export const SERVER_ONLY_ENV_KEYS = [
   "OPENAI_API_KEY",
   "GEMINI_API_KEY",
   "YOUTUBE_API_KEY",
+  "TIKTOK_CLIENT_KEY",
+  "TIKTOK_CLIENT_SECRET",
+  "TIKTOK_ACCESS_TOKEN",
   "SESSION_SECRET",
 ] as const;
