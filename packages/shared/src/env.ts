@@ -38,6 +38,8 @@ export const serverEnvSchema = publicEnvSchema.extend({
   GEMINI_API_KEY: optionalString,
   GEMINI_MODEL: optionalString,
   YOUTUBE_API_KEY: optionalString,
+  FACEBOOK_APP_ID: optionalString,
+  FACEBOOK_CLIENT_TOKEN: optionalString,
   SENTRY_DSN: optionalUrl,
   POSTHOG_KEY: optionalString,
   POSTHOG_HOST: optionalUrl,
@@ -89,5 +91,7 @@ export const SERVER_ONLY_ENV_KEYS = [
   "OPENAI_API_KEY",
   "GEMINI_API_KEY",
   "YOUTUBE_API_KEY",
+  "FACEBOOK_APP_ID",
+  "FACEBOOK_CLIENT_TOKEN",
   "SESSION_SECRET",
 ] as const;

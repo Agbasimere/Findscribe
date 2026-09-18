@@ -1,0 +1,10 @@
+{
+  "author_name": "FindScribe Demo Page",
+  "author_url": "https://www.facebook.com/findscribedemo",
+  "html": "<iframe lazy=\"true\"></iframe>",
+  "provider_name": "Facebook",
+  "title": "How we ship a product in one week",
+  "version": "1.0",
+  "width": 480,
+  "height": 853
+}

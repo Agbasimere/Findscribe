@@ -2,13 +2,14 @@ import type { Platform } from "@findscribe/shared";
 import { providerSupports, unsupportedProviderMessage, type ProviderCapability } from "@findscribe/shared";
 import { ProviderError, type ProviderAdapter } from "@/lib/providers/types";
 import { youtubeAdapter } from "@/lib/providers/youtube/adapter";
+import { facebookAdapter } from "@/lib/providers/facebook/adapter";
 import { unsupportedAdapter } from "@/lib/providers/unsupported";
 
 const adapters: Record<Platform, ProviderAdapter> = {
   youtube: youtubeAdapter,
   instagram: unsupportedAdapter("instagram"),
   tiktok: unsupportedAdapter("tiktok"),
-  facebook: unsupportedAdapter("facebook"),
+  facebook: facebookAdapter,
 };
 
 export function getAdapter(platform: Platform): ProviderAdapter {
