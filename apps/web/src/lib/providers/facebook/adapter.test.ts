@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { facebookAdapter } from "@/lib/providers/facebook/adapter";
+import { facebookToken } from "@/lib/providers/facebook/key";
 import { creatorFromOembed, toContent } from "@/lib/providers/facebook/normalize";
 import type { FacebookOembedVideo } from "@/lib/providers/facebook/client";
 import { isPersonalProfileUrl, parseFacebookVideoUrl } from "@/lib/providers/facebook/url";
@@ -83,6 +84,45 @@ describe("normalize", () => {
     expect(toContent(sparse, "https://www.facebook.com/reel/1").title).toBe(
       "Demo Page · Facebook video",
     );
+  });
+});
+
+
+describe("facebookToken", () => {
+  const KEYS = ["FACEBOOK_ACCESS_TOKEN", "FACEBOOK_APP_ID", "FACEBOOK_CLIENT_TOKEN"] as const;
+  const saved: Record<string, string | undefined> = {};
+  for (const key of KEYS) saved[key] = process.env[key];
+
+  afterEach(() => {
+    for (const key of KEYS) {
+      if (saved[key] === undefined) delete process.env[key];
+      else process.env[key] = saved[key];
+    }
+  });
+
+  it("prefers the Graph API Explorer token", () => {
+    process.env.FACEBOOK_ACCESS_TOKEN = "EAAG-tester-page-token";
+    process.env.FACEBOOK_APP_ID = "123";
+    process.env.FACEBOOK_CLIENT_TOKEN = "abc";
+    expect(facebookToken()).toBe("EAAG-tester-page-token");
+  });
+
+  it("falls back to the app token pair for oEmbed", () => {
+    delete process.env.FACEBOOK_ACCESS_TOKEN;
+    process.env.FACEBOOK_APP_ID = "123";
+    process.env.FACEBOOK_CLIENT_TOKEN = "abc";
+    expect(facebookToken()).toBe("123|abc");
+  });
+
+  it("throws NEEDS_CREDENTIALS when nothing is set", () => {
+    for (const key of KEYS) delete process.env[key];
+    let code = "";
+    try {
+      facebookToken();
+    } catch (error) {
+      code = (error as { code?: string }).code ?? "";
+    }
+    expect(code).toBe("NEEDS_CREDENTIALS");
   });
 });
 

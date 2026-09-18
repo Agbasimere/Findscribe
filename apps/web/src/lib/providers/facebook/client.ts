@@ -1,5 +1,5 @@
 import { ProviderError } from "@/lib/providers/types";
-import { facebookAppToken } from "@/lib/providers/facebook/key";
+import { facebookToken } from "@/lib/providers/facebook/key";
 
 const GRAPH_BASE = "https://graph.facebook.com";
 const GRAPH_VERSION = "v21.0";
@@ -43,7 +43,7 @@ function mapGraphError(status: number, body: GraphErrorBody): ProviderError {
   // Invalid or expired app token / missing permissions for this call.
   if (code === 190 || subcode === 463 || subcode === 460 || status === 401) {
     return new ProviderError(
-      "The FindScribe Meta app token was rejected. Check FACEBOOK_APP_ID and FACEBOOK_CLIENT_TOKEN.",
+      "The FindScribe Meta app token was rejected. Check FACEBOOK_ACCESS_TOKEN (or FACEBOOK_APP_ID + FACEBOOK_CLIENT_TOKEN).",
       "NEEDS_CREDENTIALS",
       503,
     );
@@ -71,7 +71,7 @@ function mapGraphError(status: number, body: GraphErrorBody): ProviderError {
 }
 
 export async function fetchFacebookOembedVideo(videoUrl: string): Promise<FacebookOembedVideo> {
-  const token = facebookAppToken();
+  const token = facebookToken();
   const url = new URL(`${GRAPH_BASE}/${GRAPH_VERSION}/oembed_video`);
   url.searchParams.set("url", videoUrl);
   url.searchParams.set("access_token", token);

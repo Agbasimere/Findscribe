@@ -26,14 +26,16 @@ Keyword/video search on Facebook requires **Page Public Content Access (PPCA)**,
 
 ## Environment
 
-Server-only (never `NEXT_PUBLIC_`):
+Meta apps do not use YouTube-style API keys. They use an App ID/App Secret plus access tokens. Server-only (never `NEXT_PUBLIC_`), in priority order:
 
-```
-FACEBOOK_APP_ID=
-FACEBOOK_CLIENT_TOKEN=
-```
+1. `FACEBOOK_ACCESS_TOKEN` — a Page (or User) token generated from the **Graph API Explorer** by an app **tester** in dev/tester mode. This is the primary token the adapter uses server-side. Explorer tokens are short-lived; regenerate/extend when they expire and never commit them.
+2. `FACEBOOK_APP_ID` + `FACEBOOK_CLIENT_TOKEN` — the app token pair, sufficient for the oEmbed endpoints without any tester token.
 
-Ask the owner for the FindScribe Meta app credentials (O1 deliverable). Locally they go in `apps/web/.env.local`; in production the owner sets them as Wrangler secrets.
+`FACEBOOK_APP_SECRET` is used inside the Graph API Explorer when generating tokens; the adapter itself never needs it.
+
+Locally these go in `apps/web/.env.local`; in production the owner sets them as Wrangler secrets. Whichever token is set is passed server-side only — it must never ship to the browser bundle.
+
+Note: a tester's Page token gives full metadata (counts, thumbnail) only for Pages that tester administers. For third-party public Pages, oEmbed metadata stays limited and search/creator paths remain blocked by PPCA — unchanged from P1/P2 above.
 
 ## Files
 
