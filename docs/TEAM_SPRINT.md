@@ -12,7 +12,7 @@ Three contributors — **one platform each**. Fill GitHub handles when invites g
 | Seat | Platform | GitHub | Folder | Do not touch |
 |---|---|---|---|---|
 | **Dev A** | Instagram | _TBD_ | `apps/web/src/lib/providers/instagram/` | TikTok, Facebook, billing, auth, deploy |
-| **Dev B** | TikTok | _TBD_ | `apps/web/src/lib/providers/tiktok/` | Instagram, Facebook, billing, auth, deploy |
+| **Dev B** | TikTok | @wicje| `apps/web/src/lib/providers/tiktok/` | Instagram, Facebook, billing, auth, deploy |
 | **Dev C** | Facebook | _TBD_ | `apps/web/src/lib/providers/facebook/` | Instagram, TikTok, billing, auth, deploy |
 | **Owner** | YouTube + payments + admin + security | @Agbasimere | `youtube/`, `credits/`, `billing/`, `admin/` | — |
 
