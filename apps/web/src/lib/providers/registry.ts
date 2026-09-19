@@ -3,12 +3,13 @@ import { providerSupports, unsupportedProviderMessage, type ProviderCapability }
 import { ProviderError, type ProviderAdapter } from "@/lib/providers/types";
 import { youtubeAdapter } from "@/lib/providers/youtube/adapter";
 import { facebookAdapter } from "@/lib/providers/facebook/adapter";
+import { tiktokAdapter } from "@/lib/providers/tiktok/adapter";
 import { unsupportedAdapter } from "@/lib/providers/unsupported";
 
 const adapters: Record<Platform, ProviderAdapter> = {
   youtube: youtubeAdapter,
   instagram: unsupportedAdapter("instagram"),
-  tiktok: unsupportedAdapter("tiktok"),
+  tiktok: tiktokAdapter,
   facebook: facebookAdapter,
 };
 
