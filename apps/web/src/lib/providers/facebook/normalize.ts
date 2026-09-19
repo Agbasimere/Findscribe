@@ -49,6 +49,9 @@ export function toContent(
     ref: { provider: "facebook", sourceId: canonicalUrl },
     title,
     description: "",
+    // PLACEHOLDER, not a real publish date: Graph oEmbed does not return one for
+    // third-party content, and getting it needs Page Public Content Access
+    // (blocked, see README.md). Do not surface this as the actual publish time in the UI.
     publishedAt: new Date().toISOString(),
     durationSeconds: 0,
     viewCount: 0,
