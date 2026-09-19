@@ -10,7 +10,7 @@ export const PROVIDER_CAPABILITIES: Record<Platform, ProviderCapability[]> = {
     "getCaptions",
   ],
   instagram: [],
-  tiktok: ["resolveSource", "getContent"],
+  tiktok: ["resolveSource", "getContent", "getCaptions"],
   facebook: [],
 };
 
