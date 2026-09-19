@@ -11,7 +11,7 @@
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "lint": "eslint .",
     "check": "tsc --noEmit",
-    "test": "echo \"No web unit tests in Phase 1–2\"",
+    "test": "vitest run",
     "clean": "rimraf .next .turbo"
   },
   "dependencies": {
@@ -33,6 +33,7 @@
     "@types/react": "^19.1.9",
     "@types/react-dom": "^19.1.7",
     "eslint": "^9.32.0",
+    "vitest": "^3.2.4",
     "eslint-config-next": "^15.4.6",
     "tailwindcss": "^4.1.11",
     "typescript": "^5.9.2",
