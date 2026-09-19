@@ -36,6 +36,7 @@
     "eslint-config-next": "^15.4.6",
     "tailwindcss": "^4.1.11",
     "typescript": "^5.9.2",
+    "vitest": "^3.2.7",
     "wrangler": "^4.128.0"
   }
 }
